@@ -1,1 +1,2 @@
-# git-ini
+# git-init
+My first Git practice repository.
