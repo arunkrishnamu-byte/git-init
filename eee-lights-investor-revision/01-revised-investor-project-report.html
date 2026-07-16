@@ -1,0 +1,776 @@
+<title>EEE Lights — Revised Investor Project Report</title>
+<style>
+:root{--paper:#FAF9F5;--panel:#F0EEE6;--panel-2:#E9E6DB;--line:#DDD8CB;--ink:#141413;--muted:#6B675F;--faint:#8F8A80;--accent:#C6613F;--accent-ink:#A34E31;--accent-wash:#F3E3DA;--good:#4E7A57;--good-wash:#E4EDE4;--warn:#A87B2F;--warn-wash:#F2E9D6;--crit:#A23B2E;--crit-wash:#F2DFDA;--serif:Georgia,"Times New Roman","Noto Serif",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;--t-xxl:2.6rem;--t-xl:1.9rem;--t-lg:1.45rem;--t-md:1.15rem;--t-base:1rem;--t-sm:.875rem;--t-xs:.78rem;--measure:70ch;--radius:6px}
+@media (prefers-color-scheme:dark){:root{--paper:#262624;--panel:#30302E;--panel-2:#3A3936;--line:#4A4842;--ink:#F0EEE6;--muted:#B8B2A7;--faint:#948E83;--accent:#E08B66;--accent-ink:#E39B7B;--accent-wash:#453630;--good:#7FAF88;--good-wash:#2F3B31;--warn:#D2A756;--warn-wash:#40382A;--crit:#D97F6F;--crit-wash:#43302C}}
+:root[data-theme="light"]{--paper:#FAF9F5;--panel:#F0EEE6;--panel-2:#E9E6DB;--line:#DDD8CB;--ink:#141413;--muted:#6B675F;--faint:#8F8A80;--accent:#C6613F;--accent-ink:#A34E31;--accent-wash:#F3E3DA;--good:#4E7A57;--good-wash:#E4EDE4;--warn:#A87B2F;--warn-wash:#F2E9D6;--crit:#A23B2E;--crit-wash:#F2DFDA}
+:root[data-theme="dark"]{--paper:#262624;--panel:#30302E;--panel-2:#3A3936;--line:#4A4842;--ink:#F0EEE6;--muted:#B8B2A7;--faint:#948E83;--accent:#E08B66;--accent-ink:#E39B7B;--accent-wash:#453630;--good:#7FAF88;--good-wash:#2F3B31;--warn:#D2A756;--warn-wash:#40382A;--crit:#D97F6F;--crit-wash:#43302C}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;margin:0}
+.doc{max-width:60rem;margin:0 auto;padding:2rem 1.25rem 5rem}
+p,ul,ol{max-width:var(--measure)}
+a{color:var(--accent-ink);text-decoration-color:var(--line);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.2;text-wrap:balance}
+h1{font-size:var(--t-xxl);margin:.5rem 0;letter-spacing:-.01em}
+h2{font-size:var(--t-lg);margin:0 0 .75rem}
+h3{font-size:var(--t-md);margin:1.75rem 0 .5rem}
+.eyebrow{font-family:var(--mono);font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 .4rem}
+.kicker{color:var(--muted);font-size:var(--t-md);max-width:var(--measure)}
+.caption,figcaption{font-size:var(--t-xs);color:var(--faint);max-width:var(--measure)}
+section.sec{border-top:1px solid var(--line);padding:2.5rem 0 1.5rem}
+section.sec:first-of-type{border-top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.75rem;margin:1.5rem 0}
+.stat{background:var(--panel);border-radius:var(--radius);padding:.9rem 1rem}
+.stat b{display:block;font-family:var(--serif);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.stat span{font-family:var(--mono);font-size:var(--t-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tablewrap{overflow-x:auto;margin:1.25rem 0;border:1px solid var(--line);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;font-size:var(--t-sm)}
+caption{text-align:left;font-family:var(--mono);font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.7rem .9rem .3rem}
+th{font-family:var(--sans);font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;background:var(--panel)}
+th,td{padding:.55rem .9rem;border-top:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:700;background:var(--panel)}
+.callout{border-left:3px solid var(--accent);background:var(--panel);border-radius:0 var(--radius) var(--radius) 0;padding:.9rem 1.1rem;margin:1.25rem 0;max-width:var(--measure)}
+.callout.flag{border-left-color:var(--warn);background:var(--warn-wash)}
+.callout.risk{border-left-color:var(--crit);background:var(--crit-wash)}
+.callout.good{border-left-color:var(--good);background:var(--good-wash)}
+.callout p:last-child{margin-bottom:0}
+.chip{display:inline-block;font-family:var(--mono);font-size:var(--t-xs);padding:.1rem .55rem;border-radius:999px;white-space:nowrap}
+.chip.g{background:var(--good-wash);color:var(--good)}
+.chip.a{background:var(--warn-wash);color:var(--warn)}
+.chip.r{background:var(--crit-wash);color:var(--crit)}
+.chip.n{background:var(--panel-2);color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem;margin:1.25rem 0}
+.card{background:var(--panel);border-radius:var(--radius);padding:1rem 1.1rem}
+.card h4{margin:0 0 .4rem;font-size:var(--t-base)}
+.card p{font-size:var(--t-sm);color:var(--muted);margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch;margin:1.25rem 0}
+.flow .node{flex:1 1 9rem;background:var(--panel);border-top:3px solid var(--accent);border-radius:var(--radius);padding:.7rem .8rem;font-size:var(--t-xs)}
+.flow .node b{display:block;font-family:var(--serif);font-size:var(--t-base);margin-bottom:.2rem}
+.cover{padding:3.5rem 0 2.5rem;border-bottom:2px solid var(--ink)}
+.cover .brand{font-family:var(--mono);font-size:var(--t-xs);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media print{body{font-size:11pt}.tablewrap{overflow:visible;border:none}section.sec{break-inside:avoid-page}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="doc">
+
+<!-- ============ 1 · COVER ============ -->
+<header class="cover">
+  <div class="brand"><span>Electric Edge Engineering Private Limited · EEE Lights</span><span>Strictly Private &amp; Confidential</span></div>
+  <p class="eyebrow" style="margin-top:2.5rem">Revised Investor Project Report · July 2026</p>
+  <h1>The EEE Lights Project</h1>
+  <p class="kicker">A manufacturer-backed platform for organised lighting retail, business-to-business (B2B) projects and smart-automation services — built in Kerala, scaled for India. Revised to answer one question first: <em>how invested capital is protected, controlled, monitored and recovered if the business does not perform to plan.</em></p>
+  <div class="stats">
+    <div class="stat"><b>₹10 Cr</b><span>Capital sought · CCPS</span></div>
+    <div class="stat"><b>₹4 / ₹3 / ₹3 Cr</b><span>Milestone-gated tranches</span></div>
+    <div class="stat"><b>₹4 Cr</b><span>Initial exposure until Gate 1</span></div>
+    <div class="stat"><b>10 layers</b><span>Capital-protection framework</span></div>
+  </div>
+  <p class="caption">Prepared for institutional investors, private equity firms, family offices and strategic investors. Kozhikode · Kerala · India.</p>
+</header>
+
+<!-- ============ 2 · CONFIDENTIALITY ============ -->
+<section class="sec" id="s02">
+  <p class="eyebrow">Section 02</p>
+  <h2>Confidentiality and Important Disclosures</h2>
+  <p>This Revised Investor Project Report (the “Report”) has been prepared on behalf of Electric Edge Engineering Private Limited and its retail and projects vehicle, EEE Lights (together, the “Company”), solely to assist prospective investors in evaluating a potential investment of up to ₹10 crore. It is furnished on a strictly confidential basis. By accepting this Report, the recipient agrees that:</p>
+  <ol>
+    <li>The Report shall not be reproduced, distributed or disclosed, in whole or in part, without the prior written consent of the Company, other than to the recipient’s professional advisers bound by equivalent obligations of confidence.</li>
+    <li>The Report does not constitute an offer to sell, or a solicitation of an offer to buy, any security. Any investment will be made solely pursuant to definitive transaction documents.</li>
+    <li>Financial projections are forward-looking statements based on management assumptions. Actual results may differ materially. <strong>No investment return in this Report is guaranteed</strong>, including the 36% Internal Rate of Return (IRR) scenario, and no claim of complete capital safety is made or implied.</li>
+    <li>Certain figures are pending independent validation and are marked accordingly. The recipient should rely on its own due diligence and professional advice.</li>
+    <li>The Report shall be returned or destroyed upon request.</li>
+  </ol>
+  <h3>How information is classified in this Report</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Tag</th><th>Meaning</th></tr>
+    <tr><td><span class="chip g">Confirmed fact</span></td><td>Evidenced in company materials — existing products, entities, team, engagements.</td></tr>
+    <tr><td><span class="chip n">Management assumption</span></td><td>Operating inputs adopted by management, pending independent validation.</td></tr>
+    <tr><td><span class="chip n">Financial projection</span></td><td>Modelled outcomes derived from the assumptions — the five-year plan figures.</td></tr>
+    <tr><td><span class="chip n">Analyst recommendation</span></td><td>Structuring, control and methodological recommendations made in this revision.</td></tr>
+    <tr><td><span class="chip a">Independent validation required</span></td><td>Requires third-party evidence (valuer, auditor, engineer, transfer-pricing study) before reliance.</td></tr>
+    <tr><td><span class="chip a">Legal drafting required</span></td><td>Right or mechanism that exists only once drafted into definitive documents.</td></tr>
+    <tr><td><span class="chip r">Management input required</span></td><td>Not present in source documents; flagged as: <em>“Management input / documentary evidence required before investor circulation.”</em></td></tr>
+  </table></div>
+  <p class="caption">Source basis: the Company’s Project Presentation (July 2026) and Detailed Financial &amp; Investment Analysis (July 2026), as consolidated in the July 2026 Investor Project Report. This revision preserves approved facts, corrects identified inconsistencies (see the accompanying Revision &amp; Correction Log), and adds the Investor Capital Protection Framework. No historical sales, collateral, guarantees, insurance coverage, audited figures, customer contracts or legally enforceable investor rights have been invented.</p>
+</section>
+
+<!-- ============ 3 · EXECUTIVE SUMMARY ============ -->
+<section class="sec" id="s03">
+  <p class="eyebrow">Section 03</p>
+  <h2>Executive Summary</h2>
+  <p><strong>The opportunity.</strong> India’s lighting and smart-home industry is undergoing two structural upgrades at once: Light-Emitting Diode (LED) saturation — 81% of lighting demand is already LED — and a smart-home inflection projected to grow from US$6.7 billion (2026) to US$24.1 billion by 2031, a 29% compound annual growth rate (CAGR; Mordor Intelligence). Roughly 47% of India’s lighting distribution flows through wholesalers and electricians with no customer-experience layer; in Kerala about 80% of the trade is unorganised, and a Reuters-reported survey found 76% of informal-retail LED samples failed Bureau of Indian Standards (BIS) safety tests. The organised, manufacturer-backed premium slot is open.</p>
+  <p><strong>The company.</strong> Electric Edge Engineering Private Limited is a founder-led manufacturer of smart-living products — smart switches, touch panels, sensors, controllers, security devices and the Flare solar street-light line — with product intellectual property (IP) and factory margin in-house. EEE Lights, currently a Limited Liability Partnership (LLP), is the retail and projects vehicle; its conversion to a Private Limited company is a pre-closing condition. A Chartered Accountant (CA), Company Secretary (CS), legal counsel and Registered Valuer are engaged.</p>
+  <p><strong>The project.</strong> A flagship “Mega” experience showroom in Calicut (Kozhikode) launches first as the proving ground. Three revenue engines — organised retail, B2B projects, smart-automation services — carry a management plan from ₹12 crore revenue in Year 1 to ₹62 crore in Year 5 (~51% CAGR), with Earnings Before Interest, Taxes, Depreciation and Amortisation (EBITDA) scaling from ₹0.2 crore to ₹7.0 crore. <span class="chip n">Financial projection</span></p>
+  <p><strong>The ask.</strong> Up to ₹10 crore of all-equity capital via Compulsorily Convertible Preference Shares (CCPS), released in three milestone-gated tranches of <strong>₹4 crore, ₹3 crore and ₹3 crore</strong> — at closing, ~Month 12 and ~Month 24. The use-of-funds schedule has been re-phased in this revision to match those receipts exactly; the earlier ₹5/₹3/₹2 deployment schedule (which implied ₹1 crore of spending before receipt) is withdrawn. Capital is released against verified performance, never the calendar.</p>
+  <p><strong>How capital is protected.</strong> Investor capital is protected through controlled exposure, milestone-linked deployment, ring-fenced fund utilisation, audited verification, governance rights, early-warning systems, cash reserves, intervention triggers and multiple exit pathways (Section 10). Capital protection reduces and controls risk; <strong>it cannot eliminate normal business and investment risk</strong>, and the specific conditions under which capital could be lost are disclosed in Section 19.</p>
+  <p><strong>The returns.</strong> The base case yields a <strong>49.3% project IRR</strong> on a staged basis against a Year-5 exit equity value of ₹54.6 crore (₹7 crore EBITDA × 8.0× exit multiple, net of 2.5% costs). At investor level, with the 3.2× return cap applied as drafted, the recommended structure delivers proceeds of <strong>₹32.5 crore at base case (3.25× multiple on invested capital, MOIC)</strong> — an investor IRR of ~26.6% on an upfront basis and ~32.4% on a staged basis. The widely quoted <strong>36% IRR is a project-level target scenario, not a guarantee and not the investor-level base case</strong>; the corrected return architecture, including the cap’s effect in every scenario, is in Section 21.</p>
+  <div class="stats">
+    <div class="stat"><b>₹10 Cr</b><span>Milestone-staged CCPS</span></div>
+    <div class="stat"><b>49.3%</b><span>Base project IRR · target</span></div>
+    <div class="stat"><b>~32.4%</b><span>Base investor IRR · staged, capped</span></div>
+    <div class="stat"><b>₹18.3 Cr</b><span>Project NPV @ 15%</span></div>
+  </div>
+  <p><strong>The conditions.</strong> Before any binding term sheet: a Registered Valuer report and net-debt confirmation; a bottom-up rebuild of the ₹7 crore Year-5 EBITDA; the LLP → Private Limited conversion opinion; an arm’s-length transfer-pricing study with the manufacturing parent; exit-multiple evidence; and resolution of the return-cap drafting. All missing evidence is consolidated in the Management Information &amp; Evidence Checklist (Section 28 and separate document).</p>
+</section>
+
+<!-- ============ 4 · DIRECT ANSWER ============ -->
+<section class="sec" id="s04">
+  <p class="eyebrow">Section 04 · One page</p>
+  <h2>Direct Answer: How Is the Investor’s Money Protected?</h2>
+  <div class="callout"><p><strong>Positioning.</strong> Investor capital is protected through controlled exposure, milestone-linked deployment, ring-fenced fund utilisation, audited verification, governance rights, early-warning systems, cash reserves, intervention triggers and multiple exit pathways. This architecture reduces and controls risk — it does not and cannot eliminate normal business and investment risk. The investment is not “risk-free” and no return is guaranteed.</p></div>
+  <ul>
+    <li><strong>Only the first approved tranche is exposed initially.</strong> ₹4 crore is at risk at closing; the remaining ₹6 crore stays with the investor until gates are passed.</li>
+    <li><strong>Later capital is released only after independently verifiable milestones</strong> — revenue, gross margin, store productivity, inventory ageing, cash runway and compliance thresholds, evidenced by audited certificates, not management assertion or arrival of a date.</li>
+    <li><strong>Funds are restricted to the approved budget.</strong> Every rupee sits in a dedicated account of the investee company and is spent only against approved purchase orders, invoices and contracts (Section 13).</li>
+    <li><strong>Use of funds is verified</strong> through monthly bank reconciliations, quarterly Management Information System (MIS) packs and audited use-of-funds certificates at each gate.</li>
+    <li><strong>Investors receive information and consent rights</strong> — board observer/representation, reserved matters, budget approval, audit and inspection rights (Section 14).</li>
+    <li><strong>Related-party transactions are independently controlled.</strong> ~60% of product value comes from the manufacturing parent; it is priced at arm’s length, benchmarked, documented and reconciled, with hard limits on advances (Section 15).</li>
+    <li><strong>Cash and contingency reserves protect the operating runway</strong> — a ₹2 crore working-capital reserve and ₹0.90 crore contingency line, drawn only on defined triggers (Section 17).</li>
+    <li><strong>Early-warning triggers stop expansion before losses compound</strong> — a red-amber-green system with a “No Good Money After Bad” policy: a failed gate suspends, reduces or cancels the next tranche (Sections 12 and 19).</li>
+    <li><strong>The instrument carries preferential economic rights</strong> — a 15% per-annum cumulative preference paid first in the exit waterfall, ahead of any founder proceeds.</li>
+    <li><strong>Exit planning begins before Year 5</strong> — an exit-readiness workstream from Year 4 and an advisor-mandate check at Month 42, with strategic-sale, secondary-sale and recapitalisation pathways.</li>
+    <li><strong>Capital protection is structured, but business risk remains.</strong> If the flagship fails materially, assets realise below book, or no exit market exists, capital can be impaired — the scenarios, controls and recovery mechanics are set out honestly in Section 19.</li>
+  </ul>
+  <p class="caption">A 90-second verbal version of this answer, the detailed investment-committee version and the short FAQ version are provided in the accompanying Investor Question-and-Answer Note.</p>
+</section>
+
+<!-- ============ 5 · INVESTMENT HIGHLIGHTS ============ -->
+<section class="sec" id="s05">
+  <p class="eyebrow">Section 05</p>
+  <h2>Investment Highlights</h2>
+  <div class="cards">
+    <div class="card"><h4>01 · Manufacturer, not trader</h4><p>Own products, IP and factory margin — ~60% of product value supplied by the parent, capturing factory plus retail margin in one Profit &amp; Loss (P&amp;L). Gross margin builds 23% → 26% on mix, with no like-for-like price rises assumed. <span class="chip a">Capacity validation required</span></p></div>
+    <div class="card"><h4>02 · A market inflection, unorganised</h4><p>A 29% CAGR smart-home market meets a distribution structure where ~47% of lighting flows through wholesalers and electricians and ~80% of Kerala trade is unorganised — no incumbent owns the experience layer.</p></div>
+    <div class="card"><h4>03 · Three diversified revenue engines</h4><p>Retail &amp; distribution (volume), B2B projects (ticket size) and smart &amp; services (margin) — diversified paths to the Year-5 plan, riding one flagship infrastructure for operating leverage.</p></div>
+    <div class="card"><h4>04 · Capital discipline by design</h4><p>Three milestone-gated tranches (₹4/₹3/₹3 crore) released only on objectively verified evidence. Staging lifts base project IRR by ~9 points versus upfront deployment (49.3% vs 40.4%) and caps exposure at ₹4 crore until the flagship proves itself.</p></div>
+    <div class="card"><h4>05 · A protection framework, not assurances</h4><p>Ten layers: ring-fenced funds, gated release, controlled budgets, procurement controls, asset protection, liquidity policy, governance rights, early-warning triggers, downside plans and promoter alignment (Section 10).</p></div>
+    <div class="card"><h4>06 · Multiple exit paths, prepared early</h4><p>Strategic sale, secondary sale or private-equity recapitalisation from Years 4–5; exit-readiness workstream with advisors from Year 4; advisor-mandate check at Month 42.</p></div>
+  </div>
+  <div class="callout good"><p><strong>Confirmed starting point.</strong> The products, factory, brand and team already exist — the project builds the market-facing platform on a working base, not from zero.</p></div>
+</section>
+<!-- ============ 6 · COMPANY ============ -->
+<section class="sec" id="s06">
+  <p class="eyebrow">Section 06</p>
+  <h2>Company and Manufacturing Foundation</h2>
+  <p>Electric Edge Engineering Private Limited (“EEE”) is a founder-led manufacturer of smart-living products headquartered in Kozhikode (Calicut), Kerala: EEE-Series smart touch panels, Tuya-Zigbee switches and sensors, controllers, security and access devices, and the Flare all-in-one solar street-light line — designed and built in-house, BIS-compliant and warranted. <span class="chip g">Confirmed fact</span></p>
+  <p>EEE Lights is the market-facing retail and projects vehicle. The parent’s role in the project is threefold: supply security, factory-margin capture, and quality discipline. The implied Year-5 parent supply is ~₹27.5 crore of the ~₹45.9 crore cost of goods sold (COGS). <span class="chip a">Independent validation required — capacity statement, utilisation history, inter-company sourcing records</span></p>
+  <div class="tablewrap"><table>
+    <caption>Corporate facts and status</caption>
+    <tr><th>Item</th><th>Status</th><th>Note</th></tr>
+    <tr><td>Manufacturing parent: Electric Edge Engineering Pvt. Ltd.</td><td><span class="chip g">Confirmed</span></td><td>Existing operating company, Kozhikode</td></tr>
+    <tr><td>Retail/projects vehicle: EEE Lights (LLP)</td><td><span class="chip g">Confirmed</span></td><td>Conversion to Private Limited required before CCPS issuance</td></tr>
+    <tr><td>Conversion opinion (legal, tax, CS)</td><td><span class="chip a">In progress</span></td><td>Written opinion is a pre-signing condition</td></tr>
+    <tr><td>Founder &amp; CEO — Arun Krishna; six-member core team; CA, CS, counsel and Registered Valuer engaged</td><td><span class="chip g">Confirmed</span></td><td>Founder currently leads all seven functions — key-person risk, mitigated by funded hires</td></tr>
+    <tr><td>Incorporation dates, registered capital, shareholding pattern, parent audited financials</td><td><span class="chip r">Management input required</span></td><td>Management input / documentary evidence required before investor circulation</td></tr>
+  </table></div>
+  <p><strong>Vision and values.</strong> To build India’s trusted smart-living brand — organised, warrantied, experience-led retail in a market where ~80% of trade is unorganised. Management restated its own Year-1 revenue plan from ₹18 crore to ₹12 crore to reflect honest ramp curves — the plan is restated, not inflated. <span class="chip n">Management plan</span></p>
+</section>
+
+<!-- ============ 7 · MARKET ============ -->
+<section class="sec" id="s07">
+  <p class="eyebrow">Section 07</p>
+  <h2>Market Opportunity</h2>
+  <div class="stats">
+    <div class="stat"><b>$6.7B → $24.1B</b><span>India smart home, 2026–31 · 29% CAGR</span></div>
+    <div class="stat"><b>81%</b><span>Lighting demand already LED</span></div>
+    <div class="stat"><b>~47%</b><span>Distribution with no experience layer</span></div>
+    <div class="stat"><b>76%</b><span>Informal LED samples failing BIS tests</span></div>
+  </div>
+  <p class="caption">Third-party data (Mordor Intelligence; Reuters-reported survey), as cited in company materials — not management estimates.</p>
+  <p><strong>Why Kerala.</strong> High household incomes, premium housing and a remittance economy support premium lighting and automation spend, while ~80% of the trade is unorganised — the widest gap between what customers want and what the trade offers. Customers today face no trusted destination, no technical guidance, and a quality-and-service gap (spurious products, unhonoured warranties). <span class="chip n">Management analysis</span></p>
+  <p><strong>Why now.</strong> LED saturation has moved the premium frontier to smart and connected lighting; the smart-home inflection is early enough that no organised experience-retail incumbent holds Kerala. Policy tailwinds — PM Surya Ghar rooftop solar, Production Linked Incentive (PLI) manufacturing incentives, 5G and the Matter protocol — reinforce demand.</p>
+  <div class="callout flag"><p><strong>Management input required.</strong> Kerala total addressable market (TAM), serviceable market (SAM) and city-level demand estimates for Kozhikode, Kochi and Thiruvananthapuram are required to underwrite store-level revenue assumptions before investor circulation.</p></div>
+</section>
+
+<!-- ============ 8 · BUSINESS MODEL ============ -->
+<section class="sec" id="s08">
+  <p class="eyebrow">Section 08</p>
+  <h2>Business Model and Revenue Engines</h2>
+  <p>A vertically integrated experience-retail platform: the factory supplies ~60% of product value (factory margin retained in-group); vetted multi-brand suppliers provide the balance (~40%) for breadth without single-point dependence. One trusted destination to see, compare and experience lighting and smart living — BIS-certified, warranted, consultation-led, installed and serviced.</p>
+  <div class="cards">
+    <div class="card"><h4>Engine 1 · Retail &amp; distribution</h4><p>Volume and trust: showroom sales, dealer and contractor conversions, secondary-town repeat demand.</p></div>
+    <div class="card"><h4>Engine 2 · B2B projects</h4><p>Ticket size: commercial offices, hospitality, builders, architects, MEP contractors and retrofits — solution pricing.</p></div>
+    <div class="card"><h4>Engine 3 · Smart &amp; services</h4><p>Margin and moat: scene controls, automation integration, energy-efficiency upgrades, premium mix.</p></div>
+  </div>
+  <p>The gross-margin path (23% → 26%) is driven entirely by mix shift toward smart, solar and B2B — no like-for-like price increases assumed. Operating expenses fall from 21.3% to 14.7% of revenue as three engines ride one fixed-cost base. <span class="chip n">Financial projection</span></p>
+  <div class="callout flag"><p><strong>Diligence flag.</strong> Engine-level revenue split and gross margin by engine are not yet in the data room — a named validation requirement before credit approval. The Flare FL-15 price discrepancy (₹8,999 vs ₹5,999 across source documents) remains unreconciled; the return model does not depend on either figure. Management input / documentary evidence required before investor circulation.</p></div>
+</section>
+
+<!-- ============ 9 · FLAGSHIP-FIRST ============ -->
+<section class="sec" id="s09">
+  <p class="eyebrow">Section 09</p>
+  <h2>Flagship-First Execution Strategy</h2>
+  <p>One premium Calicut “Mega” destination opens first — beside the company’s home base and factory — and serves as the proving ground for customer behaviour, product mix, margins and inventory discipline. Expansion is earned by milestones, never forced by capital.</p>
+  <div class="tablewrap"><table>
+    <caption>Two-format retail architecture</caption>
+    <tr><th>Parameter</th><th>Mega flagship</th><th>Mini showroom</th></tr>
+    <tr><td>Role</td><td>Experience destination, proving ground, B2B hub</td><td>Replication of proven categories, smaller footprint</td></tr>
+    <tr><td>Steady-state revenue target</td><td>₹0.50 crore / month <span class="chip n">Assumption</span></td><td>₹0.25 crore / month <span class="chip n">Assumption</span></td></tr>
+    <tr><td>Ramp to steady state</td><td>6 months</td><td>6 months (assumed same curve)</td></tr>
+    <tr><td>First opening</td><td>Calicut, Month 1 <span class="chip g">Confirmed</span></td><td>Year 2, post-Gate 1 <span class="chip n">Assumption</span></td></tr>
+    <tr><td>Setup cost</td><td>₹2.25 crore (per use of funds)</td><td><span class="chip r">Management input required</span></td></tr>
+  </table></div>
+  <p><strong>Sequence.</strong> Calicut flagship (Month 1, confirmed) → Month-6 performance review (proceed/modify) → Gate 1 at Month 12 → Kerala city clusters and Mini network (conditional, location-by-location approval) → South India in Years 4–5 from a proven multi-city base. Earlier Kochi (Month 7) and Thiruvananthapuram (Month 13) Mega sites remain <em>pending validation</em> after the flagship operating study.</p>
+  <div class="flow">
+    <div class="node"><b>M1</b>Kozhikode Mega opens</div>
+    <div class="node"><b>M6</b>Performance review — proceed / modify</div>
+    <div class="node"><b>M12 · Gate 1</b>Audited thresholds → Tranche 2</div>
+    <div class="node"><b>M24 · Gate 2</b>Second site / B2B proof → Tranche 3</div>
+    <div class="node"><b>M42</b>Exit-trigger check — advisor mandate</div>
+    <div class="node"><b>Y4–5</b>Exit readiness → liquidity event</div>
+  </div>
+  <p class="caption">Store-level targets are management assumptions to be validated in the flagship operating study; Tier-2 South-India formats reach ₹30–60 lakh/month, placing the Mega target mid-band. Floor area, lease terms, staffing and fit-out quotations: Management input / documentary evidence required before investor circulation.</p>
+</section>
+
+<!-- ============ 10 · PROTECTION FRAMEWORK ============ -->
+<section class="sec" id="s10">
+  <p class="eyebrow">Section 10 · New in this revision</p>
+  <h2>Investor Capital Protection, Fund Control and Downside Management Framework</h2>
+  <p class="kicker">Ten layers, each with an implementation method, a verification mechanism and a named owner. Layers 1–4 control how money moves; 5–6 protect what it buys; 7–8 watch performance; 9–10 govern what happens when the plan slips.</p>
+  <div class="cards">
+    <div class="card"><h4>Layer 1 · Ring-fenced fund flow</h4><p>Dedicated investment account in the investee company’s name; dual authorisation; payment only against approved documents. Detail in Section 13.</p></div>
+    <div class="card"><h4>Layer 2 · Milestone-gated release</h4><p>₹4/₹3/₹3 crore released only on objectively verified gates — capital follows verified performance, not the calendar. Detail in Section 12.</p></div>
+    <div class="card"><h4>Layer 3 · Controlled use of funds</h4><p>A budgeted register for every cost head with variance limits and evidence requirements. Detail in Section 11.</p></div>
+    <div class="card"><h4>Layer 4 · Procurement &amp; payment controls</h4><p>Three quotations, purchase orders before payment, maker-checker approval, no retrospective approvals. Detail in Section 13.</p></div>
+    <div class="card"><h4>Layer 5 · Asset &amp; inventory protection</h4><p>Fixed-asset register, barcoded stock, ageing limits, purchase freezes, insurance assessment. Detail in Sections 11 and 19.</p></div>
+    <div class="card"><h4>Layer 6 · Cash reserves &amp; liquidity</h4><p>₹2.00 crore working-capital reserve and ₹0.90 crore contingency, drawn only on defined triggers; minimum-runway policy. Detail in Section 17.</p></div>
+    <div class="card"><h4>Layer 7 · Governance &amp; investor rights</h4><p>Board presence, reserved matters, information, audit and inspection rights. Detail in Section 14.</p></div>
+    <div class="card"><h4>Layer 8 · Early-warning &amp; stop-loss</h4><p>Red-amber-green monitoring with cure periods and a “No Good Money After Bad” policy. Detail in Section 19.</p></div>
+    <div class="card"><h4>Layer 9 · Downside, recovery &amp; exit protection</h4><p>Three defined downside scenarios with intervention and recovery mechanics; honest capital-loss disclosure. Detail in Sections 19–20.</p></div>
+    <div class="card"><h4>Layer 10 · Promoter alignment</h4><p>Founder value realised mainly through growth and exit; lock-ins, leaver provisions, no preferential founder repayment from investor funds. Detail in Section 14.</p></div>
+  </div>
+
+  <div class="tablewrap"><table>
+    <caption>Table 1 — Investor capital protection summary</caption>
+    <tr><th>Protection mechanism</th><th>Investor risk addressed</th><th>Implementation method</th><th>Verification</th><th>Responsible party</th><th>Status</th></tr>
+    <tr><td>Ring-fenced dedicated bank account</td><td>Diversion or mixing of funds</td><td>Separate account in investee’s name; dual authorisation above threshold; no promoter withdrawals; no loans/advances to directors or related parties</td><td>Monthly bank reconciliation; auditor and finance-controller access to statements; quarterly MIS</td><td>Finance Controller / Board</td><td><span class="chip a">Legal drafting required</span></td></tr>
+    <tr><td>Milestone-gated tranches (₹4/₹3/₹3 Cr)</td><td>Full exposure to an unproven plan</td><td>Objective gate thresholds; audited use-of-funds certificate before each release</td><td>Independent audit certificate; investor consent at each gate</td><td>Investor / Board / Auditor</td><td><span class="chip n">Proposed in structure</span></td></tr>
+    <tr><td>Controlled use-of-funds register</td><td>Budget misuse, scope creep</td><td>Cost-head budgets with variance limits (±10% line, 0% aggregate without consent)</td><td>Quarterly MIS variance report; gate audits</td><td>CFO / Finance Controller</td><td><span class="chip n">Proposed in this revision</span></td></tr>
+    <tr><td>Procurement &amp; payment controls</td><td>Over-invoicing, kickbacks, cash leakage</td><td>3-quote rule, approved vendor register, PO-before-payment, maker-checker, GRN and invoice matching</td><td>Internal audit sampling; capex verification by independent engineer</td><td>CFO / Internal auditor</td><td><span class="chip a">Policy drafting required</span></td></tr>
+    <tr><td>Asset &amp; inventory protection</td><td>Loss, obsolescence, shrinkage</td><td>Fixed-asset register, serial mapping, barcoded ERP stock, ageing limits, purchase freezes, insurance</td><td>Periodic physical verification; auditor test counts; insurance schedule</td><td>Operations / Finance Controller</td><td><span class="chip a">Policy + insurance evidence required</span></td></tr>
+    <tr><td>Cash-reserve &amp; liquidity policy</td><td>Runway exhaustion, forced distress</td><td>₹2.00 Cr WC reserve + ₹0.90 Cr contingency drawn only on triggers; minimum-runway covenant</td><td>Monthly cash report; runway on quarterly MIS dashboard</td><td>CFO / Board</td><td><span class="chip n">Proposed in this revision</span></td></tr>
+    <tr><td>Governance &amp; investor rights</td><td>Information asymmetry, adverse decisions</td><td>Board observer/seat, reserved matters, budget approval, audit &amp; inspection rights</td><td>Shareholders’ agreement; board minutes; MIS cadence</td><td>Investor / CS</td><td><span class="chip a">Legal drafting required</span></td></tr>
+    <tr><td>Early-warning &amp; stop-loss system</td><td>Losses compounding unseen</td><td>RAG thresholds per KPI; cure periods; tranche hold/reduce/cancel consequences</td><td>Quarterly MIS; gate scorecards</td><td>CFO / Board / Investor</td><td><span class="chip n">Proposed in this revision</span></td></tr>
+    <tr><td>Related-party transaction controls</td><td>Value leakage to the parent</td><td>Arm’s-length transfer pricing, benchmarking, PO documentation, advance limits, annual TP compliance</td><td>TP study; auditor reconciliation; board/investor RPT review</td><td>CFO / Tax advisor / Board</td><td><span class="chip a">TP study pre-closing</span></td></tr>
+    <tr><td>Preference instrument + exit architecture</td><td>Subordination; no liquidity</td><td>15% cumulative preference paid first; exit readiness from Y4; M42 mandate check; conditional redemption fallback</td><td>Definitive documents; exit-readiness tracker on MIS</td><td>Investor / Board / Counsel</td><td><span class="chip a">Legal drafting required</span></td></tr>
+  </table></div>
+  <p class="caption">No escrow structure currently exists and none is claimed. Escrow, controlled accounts or trustee-led disbursement are presented as alternatives requiring legal and commercial approval (Section 13).</p>
+</section>
+
+<!-- ============ 11 · REVISED USE OF FUNDS ============ -->
+<section class="sec" id="s11">
+  <p class="eyebrow">Section 11 · Reconciled</p>
+  <h2>Revised Use of Funds — the ₹10 Crore Programme</h2>
+  <p>The earlier schedule deployed ₹5/₹3/₹2 crore against receipts of ₹4/₹3/₹3 crore, implying ₹1 crore of Tranche-2 spending before Tranche-2 money arrived. This revision re-phases deployment to match receipts exactly: <strong>no expenditure is permitted ahead of received capital, and no timing gap remains</strong>. ₹1.00 crore of former Tranche-1 items (inventory ₹0.25, working-capital reserve ₹0.25, contingency ₹0.20, marketing ₹0.10, B2B mobilisation ₹0.10, smart-demo ₹0.05, recruitment ₹0.05) is deferred into later tranches; the ten-crore totals per cost head are unchanged. <span class="chip n">Analyst recommendation — monthly phasing requires management confirmation</span></p>
+  <div class="tablewrap"><table>
+    <caption>Table 4 — Controlled use-of-funds register (₹ crore)</caption>
+    <tr><th>Cost head</th><th class="num">Approved</th><th class="num">T1</th><th class="num">T2</th><th class="num">T3</th><th>Vendor / recipient</th><th>Purpose &amp; expected outcome</th><th>Evidence</th><th>Variance limit</th><th>Approval requirement</th></tr>
+    <tr><td>A1 · Calicut Mega showroom setup</td><td class="num">2.25</td><td class="num">2.00</td><td class="num">0.25</td><td class="num">–</td><td>Fit-out contractors <span class="chip r">TBC</span></td><td>Productive asset — the revenue-generating flagship; fit-out, displays, consultation zones</td><td>Quotations, contracts, engineer’s capex certificate</td><td>±10% line</td><td>Board; investor consent above limit</td></tr>
+    <tr><td>B1 · Opening inventory</td><td class="num">2.20</td><td class="num">0.75</td><td class="num">0.80</td><td class="num">0.65</td><td>Parent (~60%) + vetted suppliers <span class="chip r">TBC</span></td><td>Saleable stock across six categories; converts directly to revenue</td><td>POs, GRNs, invoices, stock register, ageing report</td><td>±10% line</td><td>Procurement policy; RPT rules for parent supply</td></tr>
+    <tr><td>C1 · Working-capital reserve</td><td class="num">2.00</td><td class="num">0.25</td><td class="num">0.75</td><td class="num">1.00</td><td>n/a — reserve</td><td>Liquidity protection: inventory cycles, receivables, mobilisation</td><td>Monthly cash report; drawdown memos</td><td>Trigger-drawn only</td><td>CFO within policy; Board outside policy</td></tr>
+    <tr><td>D1 · Marketing &amp; launch</td><td class="num">0.75</td><td class="num">0.25</td><td class="num">0.30</td><td class="num">0.20</td><td>Agencies <span class="chip r">TBC</span></td><td>Revenue generation: brand launch, digital lead engine (50+ leads/month KPI)</td><td>Campaign plans, invoices, lead-funnel MIS</td><td>±10% line</td><td>CEO within budget</td></tr>
+    <tr><td>D2 · B2B project mobilisation</td><td class="num">0.80</td><td class="num">0.10</td><td class="num">0.35</td><td class="num">0.35</td><td>Internal + kit suppliers <span class="chip r">TBC</span></td><td>Revenue generation: demo kits, technical sales, conversions</td><td>POs, pipeline MIS, proposal log</td><td>±10% line</td><td>CEO within budget</td></tr>
+    <tr><td>E1 · Technology, MIS &amp; ERP</td><td class="num">0.30</td><td class="num">0.20</td><td class="num">0.10</td><td class="num">–</td><td>ERP vendor <span class="chip r">TBC</span></td><td>Financial controls: inventory, reporting, billing — reduces execution risk</td><td>Licence contracts, implementation sign-off</td><td>±10% line</td><td>CFO + Board</td></tr>
+    <tr><td>A2 · Smart-demo infrastructure</td><td class="num">0.40</td><td class="num">0.20</td><td class="num">0.15</td><td class="num">0.05</td><td>Internal / parent <span class="chip r">TBC</span></td><td>Productive asset: scene-control demo zones that sell automation</td><td>Capex invoices, asset register</td><td>±10% line</td><td>Board</td></tr>
+    <tr><td>D3 · Recruitment &amp; training</td><td class="num">0.40</td><td class="num">0.15</td><td class="num">0.15</td><td class="num">0.10</td><td>n/a — payroll/consultants</td><td>Revenue generation: retail head, B2B lead, finance controller, technical team</td><td>Offer letters, payroll records</td><td>±10% line</td><td>CEO; key hires to Board</td></tr>
+    <tr><td>F/G · Contingency &amp; compliance</td><td class="num">0.90</td><td class="num">0.10</td><td class="num">0.15</td><td class="num">0.65</td><td>Advisors <span class="chip r">TBC</span></td><td>Compliance costs (legal, conversion, validation) + unallocated buffer</td><td>Engagement letters; drawdown memos</td><td>Trigger-drawn only</td><td>Board; investor notice on every draw</td></tr>
+    <tr class="total"><td>Total</td><td class="num">10.00</td><td class="num">4.00</td><td class="num">3.00</td><td class="num">3.00</td><td colspan="5">Deployment now equals receipts — ₹4/₹3/₹3 crore. Unspent balances roll forward within the same cost head; reallocation between heads is a reserved matter.</td></tr>
+  </table></div>
+
+  <h3>The programme in seven blocks</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Block</th><th class="num">₹ Cr</th><th>What the money does</th></tr>
+    <tr><td>A · Productive assets (showroom + demo)</td><td class="num">2.65</td><td>Creates identifiable, registered fixed assets that generate revenue</td></tr>
+    <tr><td>B · Opening inventory</td><td class="num">2.20</td><td>Creates saleable, insurable stock — partially recoverable in downside</td></tr>
+    <tr><td>C · Working capital</td><td class="num">2.00</td><td>Protects liquidity through inventory and receivable cycles</td></tr>
+    <tr><td>D · Revenue-generation expenditure (marketing, B2B, recruitment)</td><td class="num">1.95</td><td>Expensed spend that builds the customer base — not recoverable as an asset; released in step with evidence of traction</td></tr>
+    <tr><td>E · Technology &amp; financial controls</td><td class="num">0.30</td><td>Reduces execution risk; the systems investors rely on</td></tr>
+    <tr><td>F · Compliance &amp; professional costs</td><td class="num">0.45</td><td>Legal, conversion, validation <span class="chip r">split of F/G to be confirmed by management</span></td></tr>
+    <tr><td>G · Contingency reserve</td><td class="num">0.45</td><td>Unallocated buffer, trigger-drawn, investor-visible</td></tr>
+    <tr class="total"><td>Total</td><td class="num">10.00</td><td>64.5% builds the platform (A+B+C) · 26.5% powers the ramp (D+E) · 9% protects the plan (F+G)</td></tr>
+  </table></div>
+  <p class="caption">Correction: the earlier report summed “builds the platform” as ₹6.45 crore (64.5%) while listing smart-demo infrastructure inside it; smart-demo was in fact counted in the ramp block. Block membership is now stated exactly. No amount is allocated to warehousing; if the Mini rollout requires a distribution centre, its funding source (accruals vs contingency) must be clarified — Management input required.</p>
+</section>
+<!-- ============ 12 · TRANCHE & MILESTONE FRAMEWORK ============ -->
+<section class="sec" id="s12">
+  <p class="eyebrow">Section 12 · Layer 2</p>
+  <h2>Tranche and Milestone Framework</h2>
+  <p><strong>Principle.</strong> The investor is never required to release a tranche merely because a date has arrived. Capital follows verified performance. Each gate is tested on audited evidence; the release decision is <em>hold, reduce, restructure, release or cancel</em> — and a failed gate triggers the “No Good Money After Bad” policy (Section 19).</p>
+  <div class="flow">
+    <div class="node"><b>T1 · ₹4 Cr</b>Closing. Conditions precedent: legal completion, dedicated account, certified use-of-funds plan, baseline MIS live</div>
+    <div class="node"><b>Gate 1 · ~M12</b>Flagship performance tested on audited certificate → Tranche 2 ₹3 Cr</div>
+    <div class="node"><b>Gate 2 · ~M24</b>Replication &amp; discipline tested → Tranche 3 ₹3 Cr</div>
+    <div class="node"><b>M42</b>Exit-trigger check: advisor mandate in place</div>
+  </div>
+
+  <div class="tablewrap"><table>
+    <caption>Table 2 — Capital-at-risk by tranche (₹ crore)</caption>
+    <tr><th>Stage</th><th class="num">Committed</th><th class="num">Released</th><th class="num">Deployed (cum.)</th><th class="num">Unspent cash held</th><th>Assets created (cum., at cost)</th><th>Performance evidence</th><th class="num">Maximum investor exposure</th></tr>
+    <tr><td>Stage 1 · Closing → M12</td><td class="num">10.00</td><td class="num">4.00</td><td class="num">≤ 4.00</td><td class="num">≥ 0.35 reserves (trigger-drawn)</td><td>Fit-out &amp; demo ₹2.20 · IT ₹0.20 · inventory ₹0.75</td><td>Monthly MIS; M6 review; Gate-1 audited certificate</td><td class="num">4.00</td></tr>
+    <tr><td>Stage 2 · M12 → M24</td><td class="num">10.00</td><td class="num">7.00</td><td class="num">≤ 7.00</td><td class="num">≥ 1.00 reserves</td><td>Fit-out &amp; demo ₹2.60 · IT ₹0.30 · inventory ₹1.55</td><td>Quarterly MIS vs Gate-2 thresholds; audited use-of-funds</td><td class="num">7.00</td></tr>
+    <tr><td>Stage 3 · M24 → exit</td><td class="num">10.00</td><td class="num">10.00</td><td class="num">≤ 10.00</td><td class="num">≥ 1.65 reserves until policy release</td><td>Fit-out &amp; demo ₹2.65 · IT ₹0.30 · inventory ₹2.20 (+ Y2+ capex from accruals)</td><td>Quarterly MIS; annual audit; exit-readiness tracker</td><td class="num">10.00</td></tr>
+  </table></div>
+  <p class="caption">Deployed amounts are ceilings, not schedules — spending stops at evidence, and unspent reserves remain in the ring-fenced account. Asset figures are at cost from the use-of-funds register; realisable values require independent valuation (Table 7). Opening/closing cash by tranche period appears in Section 17.</p>
+
+  <div class="tablewrap"><table>
+    <caption>Table 3 — Tranche gate scorecard (Gate 1 shown; Gate 2 analogous — to be completed at each gate)</caption>
+    <tr><th>Milestone</th><th>Required threshold</th><th>Actual performance</th><th>Evidence</th><th>Pass / fail</th><th>Cure action</th><th>Release decision</th></tr>
+    <tr><td>Flagship operational</td><td>Open and trading by Month 3</td><td>☐ at gate</td><td>Board launch certificate; GST filings</td><td>☐</td><td>None — hard condition</td><td rowspan="8">All pass → release ₹3 Cr.<br>1–2 amber → cure period (60–90 days), partial or reduced release possible.<br>Any red or cure failure → hold; restructure or cancel per Section 19.</td></tr>
+    <tr><td>Trailing-quarter revenue</td><td>≥ 75% of the Gate-1 quarter budget <span class="chip r">absolute ₹ value to be board-set pre-closing</span></td><td>☐</td><td>Audited quarterly figures</td><td>☐</td><td>1 quarter cure</td></tr>
+    <tr><td>Gross margin</td><td>≥ 21% blended (vs 23% plan)</td><td>☐</td><td>Audited quarterly figures</td><td>☐</td><td>Pricing/mix action, 1 quarter</td></tr>
+    <tr><td>Store productivity</td><td>≥ 70% of ramp curve at M12 exit rate</td><td>☐</td><td>MIS store report</td><td>☐</td><td>Marketing/conversion plan</td></tr>
+    <tr><td>Inventory ageing</td><td>Stock &gt; 180 days ≤ 10% of stock value</td><td>☐</td><td>ERP ageing report, auditor-verified</td><td>☐</td><td>Purchase freeze + liquidation plan</td></tr>
+    <tr><td>Cash runway</td><td>≥ 3 months of fixed costs on hand</td><td>☐</td><td>Bank statements, cash report</td><td>☐</td><td>Cost action; reserve review</td></tr>
+    <tr><td>Statutory compliance</td><td>GST, PF/ESI, shop &amp; establishment — nil overdue</td><td>☐</td><td>CS/CA compliance certificate</td><td>☐</td><td>Immediate remediation</td></tr>
+    <tr><td>Use of funds</td><td>Deployed per register; no unauthorised variance</td><td>☐</td><td>Audited use-of-funds certificate</td><td>☐</td><td>None — hard condition</td></tr>
+  </table></div>
+  <p class="caption">Gate 2 (~M24) adds: second site ready or proven B2B/smart pipeline; EBITDA/contribution milestone; working-capital days within policy; reporting compliance for four consecutive quarters. Threshold values marked TBC are analyst recommendations — Management input required to finalise before term sheet; verification is always by independent audit certificate, never management assertion or investor discretion alone.</p>
+</section>
+
+<!-- ============ 13 · FUND FLOW & PROCUREMENT ============ -->
+<section class="sec" id="s13">
+  <p class="eyebrow">Section 13 · Layers 1 &amp; 4</p>
+  <h2>Fund-Flow and Procurement Controls</h2>
+  <h3>Ring-fenced fund flow (Layer 1)</h3>
+  <ul>
+    <li><strong>Dedicated investment bank account</strong> maintained in the investee company’s name; all tranches land here and nowhere else.</li>
+    <li><strong>No mixing</strong> with unrelated parent-company funds; <strong>no promoter withdrawals</strong> from investment proceeds; <strong>no loans or advances</strong> to directors, founders or related parties.</li>
+    <li><strong>Dual authorisation</strong> for payments above an agreed threshold (recommended: ₹5 lakh — to be board-set).</li>
+    <li><strong>Payment only against</strong> approved purchase orders, invoices and contracts; monthly bank reconciliation.</li>
+    <li><strong>Direct statement access</strong> for the finance controller and statutory auditor; investor visibility through quarterly MIS.</li>
+    <li><strong>Any deviation from the approved use of funds is a reserved matter</strong> requiring investor consent (Table 5).</li>
+  </ul>
+  <div class="callout"><p><strong>Escrow and alternatives.</strong> No escrow structure currently exists and none is claimed. Escrow accounts, bank-controlled accounts or trustee-led disbursement are available alternatives that would further strengthen control at additional cost and friction — presented for legal and commercial approval during documentation. <span class="chip a">Legal drafting required</span></p></div>
+  <div class="flow">
+    <div class="node"><b>Investor</b>Tranche release on gate evidence</div>
+    <div class="node"><b>Dedicated account</b>Investee’s name · dual authorisation</div>
+    <div class="node"><b>Approved PO / contract</b>Register-checked, budget-checked</div>
+    <div class="node"><b>Payment</b>Maker-checker · reconciled monthly</div>
+    <div class="node"><b>Verification</b>MIS → auditor → gate certificate</div>
+  </div>
+  <h3>Procurement and payment controls (Layer 4)</h3>
+  <ul>
+    <li>Minimum <strong>three quotations</strong> for material purchases above an approved threshold (recommended: ₹2 lakh); conflict-of-interest declaration by every approver.</li>
+    <li><strong>Approved vendor register</strong>; purchase order before payment; goods-received verification (GRN); three-way invoice matching (PO–GRN–invoice).</li>
+    <li><strong>Maker-checker</strong> payment approval; no cash payments beyond legal and policy limits; related-party purchases separately disclosed (Section 15).</li>
+    <li><strong>Capex verification</strong> by an engineer or independent professional before capitalisation; monthly variance review against the register.</li>
+    <li><strong>Prohibition on retrospective purchase approvals</strong> and on undocumented fund transfers of any kind.</li>
+  </ul>
+  <p class="caption">A formal procurement policy (supplier qualification, payment terms, PO authority limits) is not yet in the data room — Management input / documentary evidence required before investor circulation.</p>
+</section>
+
+<!-- ============ 14 · GOVERNANCE & INVESTOR RIGHTS ============ -->
+<section class="sec" id="s14">
+  <p class="eyebrow">Section 14 · Layers 7 &amp; 10</p>
+  <h2>Governance and Investor Rights</h2>
+  <div class="tablewrap"><table>
+    <caption>Investor-rights matrix — classified by status</caption>
+    <tr><th>Right</th><th>Provision</th><th>Status</th></tr>
+    <tr><td>Board observer</td><td>Observer seat; founders retain operating control</td><td><span class="chip n">Already proposed</span></td></tr>
+    <tr><td>Board representation (director seat)</td><td>One nominee director as an alternative to observer</td><td><span class="chip a">Requires negotiation</span></td></tr>
+    <tr><td>Information rights</td><td>Quarterly MIS pack; monthly management accounts; annual audited financials; internal cadence visible on request</td><td><span class="chip n">Proposed</span> — monthly accounts added in this revision</td></tr>
+    <tr><td>Budget approval</td><td>Annual budget and any use-of-funds reallocation approved by Board with investor consent</td><td><span class="chip a">Legal drafting required</span></td></tr>
+    <tr><td>Reserved matters</td><td>Consent list per Table 5</td><td><span class="chip a">Legal drafting required</span></td></tr>
+    <tr><td>Related-party approval</td><td>Framework + annual limits approved; quarterly reporting (Section 15)</td><td><span class="chip a">Legal drafting required</span></td></tr>
+    <tr><td>Audit &amp; inspection rights</td><td>Investor may inspect books and appoint an independent auditor at reasonable notice (cost borne per agreement)</td><td><span class="chip a">Requires negotiation</span></td></tr>
+    <tr><td>Tranche-verification rights</td><td>Audited use-of-funds certificate + gate scorecard before each release</td><td><span class="chip n">Proposed</span></td></tr>
+    <tr><td>Promoter remuneration control</td><td>Founder remuneration fixed at closing; increases are reserved matters</td><td><span class="chip a">Requires negotiation</span></td></tr>
+    <tr><td>Dividend / distribution restriction</td><td>No distributions before investor exit without consent</td><td><span class="chip a">Legal drafting required</span></td></tr>
+    <tr><td>Exit-readiness monitoring</td><td>Workstream from Y4; M42 advisor-mandate check on MIS tracker</td><td><span class="chip n">Proposed</span></td></tr>
+    <tr><td>Key-person &amp; succession reporting</td><td>Immediate notification of key departures; succession plan reviewed annually</td><td><span class="chip n">Proposed in this revision</span></td></tr>
+    <tr><td>Day-to-day operational veto</td><td>—</td><td><span class="chip r">Commercially excessive — not recommended</span>; protection comes from gates and reserved matters, not operational control</td></tr>
+    <tr><td>Unconditional redemption put</td><td>—</td><td><span class="chip r">Legally impractical</span> — Companies Act solvency tests apply; redemption is exit-conditioned only (Section 22)</td></tr>
+  </table></div>
+
+  <div class="tablewrap"><table>
+    <caption>Table 5 — Reserved matters</caption>
+    <tr><th>Decision</th><th>Management authority</th><th>Board approval</th><th>Investor consent</th><th>Reporting requirement</th></tr>
+    <tr><td>Spending within approved use-of-funds register</td><td>Yes — per policy limits</td><td>Above line limits</td><td>—</td><td>Quarterly MIS</td></tr>
+    <tr><td>Reallocation between cost heads / budget deviation</td><td>—</td><td>Yes</td><td><strong>Yes</strong></td><td>Immediate notice + MIS</td></tr>
+    <tr><td>Related-party transactions beyond approved framework</td><td>—</td><td>Yes (disinterested)</td><td><strong>Yes</strong></td><td>Quarterly RPT schedule</td></tr>
+    <tr><td>Borrowing above agreed threshold</td><td>—</td><td>Yes</td><td><strong>Yes</strong></td><td>Facility terms disclosed</td></tr>
+    <tr><td>New share issuance / instrument changes</td><td>—</td><td>Yes</td><td><strong>Yes</strong></td><td>Cap-table update</td></tr>
+    <tr><td>Change in business, new lines, geography beyond plan</td><td>—</td><td>Yes</td><td><strong>Yes</strong></td><td>Board paper</td></tr>
+    <tr><td>Major capex outside register (above threshold)</td><td>—</td><td>Yes</td><td><strong>Yes</strong></td><td>Quotations + engineer certificate</td></tr>
+    <tr><td>Sale, transfer or encumbrance of material assets</td><td>—</td><td>Yes</td><td><strong>Yes</strong></td><td>Valuation + disposal record</td></tr>
+    <tr><td>Promoter remuneration change; loans to related parties (prohibited)</td><td>—</td><td>Yes</td><td><strong>Yes</strong></td><td>Disclosure schedule</td></tr>
+    <tr><td>Dividends / distributions before exit</td><td>—</td><td>Yes</td><td><strong>Yes</strong></td><td>Solvency confirmation</td></tr>
+    <tr><td>Auditor change; accounting-policy change</td><td>—</td><td>Yes</td><td><strong>Yes</strong></td><td>Reasoned board paper</td></tr>
+    <tr><td>Store openings (each new location)</td><td>Proposal</td><td>Yes — location-by-location</td><td>Notice; consent if outside gated plan</td><td>Unit-economics pack</td></tr>
+  </table></div>
+
+  <h3>Promoter alignment (Layer 10)</h3>
+  <ul>
+    <li><strong>Founder equity retained:</strong> founders keep operating control and the residual majority (55% of residual proceeds after preference at base case, ₹22.1 crore with the cap applied) — value realised mainly through successful growth and exit, not salary or withdrawals.</li>
+    <li><strong>No preferential founder repayment from investor funds</strong>; no founder liquidity (secondary sales, buybacks) before investor exit without consent.</li>
+    <li><strong>Promoter lock-in</strong> until investor exit — subject to negotiation; <strong>good-leaver / bad-leaver provisions</strong> and key-person continuity undertakings. <span class="chip a">Legal drafting required</span></li>
+    <li><strong>Performance-linked remuneration</strong>; related-party benefits disclosed annually.</li>
+    <li><strong>Fraud, wilful misconduct or material breach</strong> → consequences to be drafted: suspension of founder transfer rights, bad-leaver pricing, indemnities, and investor step-in rights to the extent permitted by law. <span class="chip a">Legal drafting required</span></li>
+  </ul>
+</section>
+
+<!-- ============ 15 · RELATED-PARTY CONTROLS ============ -->
+<section class="sec" id="s15">
+  <p class="eyebrow">Section 15</p>
+  <h2>Related-Party Transaction Controls</h2>
+  <p>~60% of product value is expected to be supplied by the manufacturing parent. This is the platform’s margin advantage <em>and</em> its largest structural conflict of interest. The controls below convert it from a trust assumption into a documented, benchmarked, auditable supply relationship.</p>
+  <div class="tablewrap"><table>
+    <tr><th>#</th><th>Control</th><th>Mechanism</th></tr>
+    <tr><td>1</td><td>Arm’s-length transfer pricing</td><td>Inter-company prices set under a documented arm’s-length framework; transfer-pricing (TP) study commissioned before closing and refreshed annually</td></tr>
+    <tr><td>2</td><td>Independent benchmarking</td><td>Parent prices benchmarked against comparable third-party quotes at least annually; material variances explained to the Board</td></tr>
+    <tr><td>3</td><td>Board / investor review</td><td>Annual related-party framework and limits approved by disinterested directors with investor consent; transactions beyond the framework are reserved matters</td></tr>
+    <tr><td>4</td><td>Purchase-order documentation</td><td>Every parent supply on PO–GRN–invoice discipline, identical to third-party vendors</td></tr>
+    <tr><td>5</td><td>Capacity validation</td><td>Parent capacity statement and utilisation history for ~₹27.5 crore Year-5 supply — data-room item <span class="chip a">Independent validation required</span></td></tr>
+    <tr><td>6</td><td>Quality &amp; warranty responsibility</td><td>Written supply agreement allocating defect, warranty and recall liability between parent and investee</td></tr>
+    <tr><td>7</td><td>Credit terms</td><td>Parent credit terms no worse than arm’s-length norms; documented in the supply agreement</td></tr>
+    <tr><td>8</td><td>Periodic reconciliation</td><td>Quarterly reconciliation of inter-company balances, signed by both finance teams and reviewed by the auditor</td></tr>
+    <tr><td>9</td><td>Limits on advances</td><td>Advances to the parent capped (recommended: ≤ 15% of open PO value, to be board-set); ageing monitored monthly</td></tr>
+    <tr><td>10</td><td>No undocumented transfers</td><td>Prohibition on any fund movement to related parties without contract, PO or board approval — zero tolerance, audit-tested</td></tr>
+    <tr><td>11</td><td>Annual compliance</td><td>Annual TP documentation and statutory related-party disclosures (Companies Act, 2013 and tax law) certified by the CA</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 16 · FIVE-YEAR FINANCIAL PLAN ============ -->
+<section class="sec" id="s16">
+  <p class="eyebrow">Section 16 · Financial projection</p>
+  <h2>Five-Year Financial Plan</h2>
+  <p>All figures ₹ crore; integrated model, all-equity structure. Figures from Year 2 assume milestone gates pass and tranches release on schedule. These are projections, not commitments.</p>
+  <div class="tablewrap"><table>
+    <caption>Profit &amp; loss</caption>
+    <tr><th>₹ crore</th><th class="num">Y1</th><th class="num">Y2</th><th class="num">Y3</th><th class="num">Y4</th><th class="num">Y5</th></tr>
+    <tr><td>Revenue</td><td class="num">12.00</td><td class="num">24.00</td><td class="num">38.00</td><td class="num">50.00</td><td class="num">62.00</td></tr>
+    <tr><td>COGS</td><td class="num">9.24</td><td class="num">18.24</td><td class="num">28.50</td><td class="num">37.25</td><td class="num">45.88</td></tr>
+    <tr><td>Gross profit (margin)</td><td class="num">2.76 (23.0%)</td><td class="num">5.76 (24.0%)</td><td class="num">9.50 (25.0%)</td><td class="num">12.75 (25.5%)</td><td class="num">16.12 (26.0%)</td></tr>
+    <tr><td>Operating expenses</td><td class="num">2.56</td><td class="num">4.56</td><td class="num">6.50</td><td class="num">7.65</td><td class="num">9.12</td></tr>
+    <tr><td><strong>EBITDA (margin)</strong></td><td class="num"><strong>0.20</strong> (1.7%)</td><td class="num"><strong>1.20</strong> (5.0%)</td><td class="num"><strong>3.00</strong> (7.9%)</td><td class="num"><strong>5.10</strong> (10.2%)</td><td class="num"><strong>7.00</strong> (11.3%)</td></tr>
+    <tr><td>Depreciation (15% WDV)</td><td class="num">0.34</td><td class="num">0.59</td><td class="num">0.72</td><td class="num">0.77</td><td class="num">0.76</td></tr>
+    <tr><td>Profit before tax</td><td class="num">(0.14)</td><td class="num">0.61</td><td class="num">2.28</td><td class="num">4.33</td><td class="num">6.24</td></tr>
+    <tr><td>Tax (25.17%, loss c/f)</td><td class="num">0.00</td><td class="num">0.12</td><td class="num">0.57</td><td class="num">1.09</td><td class="num">1.57</td></tr>
+    <tr><td><strong>Profit after tax (margin)</strong></td><td class="num"><strong>(0.14)</strong></td><td class="num"><strong>0.49</strong> (2.1%)</td><td class="num"><strong>1.70</strong> (4.5%)</td><td class="num"><strong>3.24</strong> (6.5%)</td><td class="num"><strong>4.67</strong> (7.5%)</td></tr>
+  </table></div>
+  <div class="tablewrap"><table>
+    <caption>Indicative balance sheet — ungeared throughout</caption>
+    <tr><th>₹ crore</th><th class="num">Y1</th><th class="num">Y2</th><th class="num">Y3</th><th class="num">Y4</th><th class="num">Y5</th></tr>
+    <tr><td>Net fixed assets</td><td class="num">1.9</td><td class="num">3.3</td><td class="num">4.1</td><td class="num">4.3</td><td class="num">4.3</td></tr>
+    <tr><td>Net working capital</td><td class="num">2.0</td><td class="num">2.4</td><td class="num">3.1</td><td class="num">3.7</td><td class="num">4.2</td></tr>
+    <tr><td>Cash &amp; equivalents</td><td class="num">0.0</td><td class="num">1.6</td><td class="num">4.9</td><td class="num">7.3</td><td class="num">11.5</td></tr>
+    <tr><td>Share capital (CCPS + equity)</td><td class="num">4.0</td><td class="num">7.0</td><td class="num">10.0</td><td class="num">10.0</td><td class="num">10.0</td></tr>
+    <tr><td>Retained earnings</td><td class="num">(0.1)</td><td class="num">0.3</td><td class="num">2.1</td><td class="num">5.3</td><td class="num">10.0</td></tr>
+    <tr><td>Debt</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr>
+  </table></div>
+  <p class="caption">Share-capital build (4.0 → 7.0 → 10.0) confirms the model runs on ₹4/₹3/₹3 crore receipts — the schedule this revision aligns deployment to. Depreciation (15% written-down value) and the 25.17% tax rate are analyst assumptions requiring CA confirmation. The opex line (₹2.56 → ₹9.12 crore) has no people/rent/marketing/admin split and there are no debtor/creditor-day assumptions — both are named data-room items. The ₹7 crore Year-5 EBITDA requires a bottom-up rebuild before credit approval. Benchmarks: gross margin 25–35% (plan conservative); mature specialty-retail opex 15–20% (plan’s 14.7% aggressive-but-plausible).</p>
+</section>
+
+<!-- ============ 17 · CASH FLOW & WC PROTECTION ============ -->
+<section class="sec" id="s17">
+  <p class="eyebrow">Section 17 · Layer 6</p>
+  <h2>Cash Flow and Working-Capital Protection</h2>
+  <div class="tablewrap"><table>
+    <caption>Cash flow (₹ crore)</caption>
+    <tr><th>₹ crore</th><th class="num">Y1</th><th class="num">Y2</th><th class="num">Y3</th><th class="num">Y4</th><th class="num">Y5</th></tr>
+    <tr><td>EBITDA</td><td class="num">0.20</td><td class="num">1.20</td><td class="num">3.00</td><td class="num">5.10</td><td class="num">7.00</td></tr>
+    <tr><td>Tax paid</td><td class="num">0.00</td><td class="num">(0.12)</td><td class="num">(0.57)</td><td class="num">(1.09)</td><td class="num">(1.57)</td></tr>
+    <tr><td>Increase in working capital</td><td class="num">(2.00)</td><td class="num">(0.40)</td><td class="num">(0.70)</td><td class="num">(0.60)</td><td class="num">(0.50)</td></tr>
+    <tr><td>Operating cash flow</td><td class="num">(1.80)</td><td class="num">0.68</td><td class="num">1.73</td><td class="num">3.41</td><td class="num">4.93</td></tr>
+    <tr><td>Capital expenditure</td><td class="num">(2.25)</td><td class="num">(2.00)</td><td class="num">(1.50)</td><td class="num">(1.00)</td><td class="num">(0.75)</td></tr>
+    <tr><td>Free cash flow</td><td class="num">(4.05)</td><td class="num">(1.32)</td><td class="num">0.23</td><td class="num">2.41</td><td class="num">4.18</td></tr>
+    <tr><td>Equity tranches received</td><td class="num">4.00</td><td class="num">3.00</td><td class="num">3.00</td><td class="num">–</td><td class="num">–</td></tr>
+    <tr><td><strong>Closing cash</strong></td><td class="num"><strong>0.0</strong></td><td class="num"><strong>1.6</strong></td><td class="num"><strong>4.9</strong></td><td class="num"><strong>7.3</strong></td><td class="num"><strong>11.5</strong></td></tr>
+  </table></div>
+  <div class="callout flag"><p><strong>Disclosed, not smoothed.</strong> Modelled Year-1 closing cash is ₹(0.05) crore before rounding — effectively zero. The protection is the drawdown discipline: the ₹0.35 crore of Tranche-1 reserves (working capital ₹0.25 + contingency ₹0.10) is trigger-drawn, not scheduled, so the account should close Year 1 with a positive float; and the minimum-runway covenant below forces corrective action before cash approaches zero. A month-by-month Year-1 cash phasing is <strong>Management input required before investor circulation</strong>.</p></div>
+  <div class="stats">
+    <div class="stat"><b>₹5.4 Cr</b><span>Peak cumulative funding draw (end Y2)</span></div>
+    <div class="stat"><b>₹4.6 Cr</b><span>Structural buffer vs ₹10 Cr raise</span></div>
+    <div class="stat"><b>Year 3</b><span>Free cash flow turns positive</span></div>
+    <div class="stat"><b>₹11.5 Cr</b><span>Modelled Y5 cash (no exit credit taken)</span></div>
+  </div>
+  <h3>Reserve policies (Layer 6)</h3>
+  <ul>
+    <li><strong>₹2.00 crore working-capital reserve:</strong> funds inventory cycles, receivables and mobilisation only. Drawn on defined triggers (receivables ageing, seasonal build), released by the CFO within policy; any use outside the approved purpose requires Board and investor approval.</li>
+    <li><strong>₹0.90 crore contingency &amp; compliance provision:</strong> legal, conversion and validation costs plus a genuine unallocated buffer; every draw is memo-documented with investor notice.</li>
+    <li><strong>Minimum cash runway:</strong> ≥ 3 months of fixed operating costs at all times; breach = amber trigger (Section 19), immediate cost action, and no new store commitments.</li>
+    <li><strong>Working-capital discipline:</strong> maximum receivable days and inventory days per policy (detailed day assumptions are a data-room item — the source model carries none); customer-credit limits by segment; vendor-payment planning to protect, not stretch, critical supply; no emergency use of reserves for expansion.</li>
+  </ul>
+  <p class="caption">Working-capital intensity falls from 16.7% to 6.8% of revenue over the plan; inventory cover compresses ~63 → ~27 days. Benchmark: electrical-retail NWC runs 8–15% of revenue — the plan is efficient; at 8% the 36% project-IRR floor still clears.</p>
+</section>
+
+<!-- ============ 18 · BREAK-EVEN & SENSITIVITY ============ -->
+<section class="sec" id="s18">
+  <p class="eyebrow">Section 18</p>
+  <h2>Break-Even and Sensitivity Analysis</h2>
+  <div class="stats">
+    <div class="stat"><b>₹11.1 Cr</b><span>Y1 EBITDA break-even revenue</span></div>
+    <div class="stat"><b>92.8%</b><span>Of the ₹12 Cr Y1 plan</span></div>
+    <div class="stat"><b>57–63%</b><span>Store productivity for store break-even</span></div>
+    <div class="stat"><b>₹12.6 Cr</b><span>EBIT break-even — crossed in Y2</span></div>
+  </div>
+  <p>At the stated 23% Year-1 gross margin the correct EBITDA break-even is ₹11.13 crore (opex ₹2.56 crore ÷ 23%) — the earlier register’s ₹10.3 crore implied a 25% margin and was already restated. The Year-1 plan carries only ~7% headroom above break-even: an honest launch-year reading. The protection is structural — staged capital, trigger-drawn reserves, and the ₹4.6 crore buffer between peak funding need and the raise.</p>
+  <div class="tablewrap"><table>
+    <caption>Project IRR (staged basis) — Year-5 EBITDA × exit multiple; 2.5% exit costs; net debt zero</caption>
+    <tr><th class="num">Y5 EBITDA ↓ · Multiple →</th><th class="num">6.0×</th><th class="num">7.0×</th><th class="num">8.0×</th><th class="num">9.0×</th><th class="num">9.5×</th></tr>
+    <tr><td class="num">₹4.5 Cr</td><td class="num">26.1%</td><td class="num">30.7%</td><td class="num">34.8%</td><td class="num">38.6%</td><td class="num">40.3%</td></tr>
+    <tr><td class="num">₹5.5 Cr</td><td class="num">32.1%</td><td class="num">37.0%</td><td class="num">41.3%</td><td class="num">45.1%</td><td class="num">47.0%</td></tr>
+    <tr><td class="num">₹7.0 Cr · base</td><td class="num">39.7%</td><td class="num">44.8%</td><td class="num"><strong>49.3%</strong></td><td class="num">53.4%</td><td class="num">55.3%</td></tr>
+    <tr><td class="num">₹8.5 Cr</td><td class="num">46.2%</td><td class="num">51.4%</td><td class="num">56.1%</td><td class="num">60.3%</td><td class="num">62.3%</td></tr>
+    <tr><td class="num">₹9.5 Cr</td><td class="num">49.9%</td><td class="num">55.3%</td><td class="num">60.1%</td><td class="num">64.4%</td><td class="num">66.5%</td></tr>
+  </table></div>
+  <p><strong>Reading the grid (corrected).</strong> Of the 25 cells shown, <strong>21 clear 36% and 24 clear 30%</strong> at project level on a staged basis — the earlier report’s counts of “15 of 25” and “19 of 25” do not reconcile with its own grid and are corrected in this revision (see Correction Log). The 36% project target fails only when EBITDA and the exit multiple both approach the bottom of their ranges. These are <strong>project-level</strong> figures; investor-level returns after the waterfall and cap are lower in every cell (Section 21).</p>
+  <p class="caption">Per-unit sensitivities: each 10% store-productivity shortfall ≈ −₹0.7 crore Year-5 EBITDA; each gross-margin point ≈ ±₹0.6 crore; each opex point ≈ ±₹0.5–0.6 crore; each NWC point ≈ ₹0.6 crore more capital.</p>
+</section>
+<!-- ============ 19 · DOWNSIDE & STOP-LOSS ============ -->
+<section class="sec" id="s19">
+  <p class="eyebrow">Section 19 · Layers 5, 8 &amp; 9</p>
+  <h2>Downside, Recovery and Stop-Loss Plan</h2>
+
+  <h3>Early-warning and stop-loss system (Layer 8)</h3>
+  <p>A red-amber-green (RAG) framework tracked on the quarterly MIS. Every trigger has a threshold, an owner, a cure window, an investor-notification duty and a tranche consequence. The standing policy is <strong>“No Good Money After Bad”</strong>: while any red trigger is open, no later tranche releases, no new store commitments are made, and expansion spending stops.</p>
+  <div class="tablewrap"><table>
+    <caption>Early-warning indicators — thresholds, cures, consequences</caption>
+    <tr><th>Indicator</th><th>Green</th><th>Amber — corrective plan</th><th>Red — stop-loss</th><th>Owner / cure window</th><th>Tranche consequence</th></tr>
+    <tr><td>Revenue vs plan (quarterly)</td><td><span class="chip g">≥ 90%</span></td><td><span class="chip a">75–90%</span></td><td><span class="chip r">&lt; 75%</span></td><td>CEO · 1 quarter</td><td>Amber: release with conditions · Red: hold</td></tr>
+    <tr><td>Gross margin (blended)</td><td><span class="chip g">≥ 22%</span></td><td><span class="chip a">20–22%</span></td><td><span class="chip r">&lt; 20%</span></td><td>CFO · 1 quarter</td><td>Amber: pricing/mix action · Red: hold</td></tr>
+    <tr><td>Store productivity vs ramp</td><td><span class="chip g">≥ 85%</span></td><td><span class="chip a">70–85%</span></td><td><span class="chip r">&lt; 70%</span></td><td>Retail Head · 2 quarters</td><td>Red: no new stores; Gate at risk</td></tr>
+    <tr><td>Inventory &gt; 180 days</td><td><span class="chip g">≤ 5%</span></td><td><span class="chip a">5–10%</span></td><td><span class="chip r">&gt; 10%</span></td><td>Ops · 60 days</td><td>Red: purchase freeze + liquidation plan</td></tr>
+    <tr><td>Cash runway (months of fixed cost)</td><td><span class="chip g">≥ 4</span></td><td><span class="chip a">3–4</span></td><td><span class="chip r">&lt; 3</span></td><td>CFO · immediate</td><td>Red: cost action; reserve review; hold</td></tr>
+    <tr><td>Receivable days vs policy</td><td><span class="chip g">Within</span></td><td><span class="chip a">+15 days</span></td><td><span class="chip r">+30 days</span></td><td>CFO · 60 days</td><td>Credit freeze on defaulting segments</td></tr>
+    <tr><td>Opex vs budget</td><td><span class="chip g">≤ 100%</span></td><td><span class="chip a">100–110%</span></td><td><span class="chip r">&gt; 110%</span></td><td>CFO · 1 quarter</td><td>Red: reserved-matter review</td></tr>
+    <tr><td>Related-party advances vs cap</td><td><span class="chip g">Within cap</span></td><td><span class="chip a">At cap</span></td><td><span class="chip r">Above cap</span></td><td>CFO · immediate</td><td>Red: stop all RPT payments; audit</td></tr>
+    <tr><td>Compliance (GST, PF/ESI, licences)</td><td><span class="chip g">Nil overdue</span></td><td><span class="chip a">Procedural delay</span></td><td><span class="chip r">Substantive default</span></td><td>CS/CA · immediate</td><td>Red: hold all releases</td></tr>
+    <tr><td>Key person (founder/CXO)</td><td><span class="chip g">Stable</span></td><td><span class="chip a">Departure notice</span></td><td><span class="chip r">Unplanned exit</span></td><td>Board · 90 days</td><td>Succession plan before next release</td></tr>
+    <tr><td>Showroom opening vs plan</td><td><span class="chip g">On time</span></td><td><span class="chip a">≤ 1 quarter late</span></td><td><span class="chip r">&gt; 1 quarter</span></td><td>Projects · per plan</td><td>Red: re-baseline before release</td></tr>
+    <tr><td>Exit preparation (from Y3.5)</td><td><span class="chip g">Tracker on plan</span></td><td><span class="chip a">Slippage</span></td><td><span class="chip r">No mandate by M42</span></td><td>CEO/Board · M42</td><td>Red: exit-trigger escalation</td></tr>
+  </table></div>
+  <p class="caption">Customer-conversion weakness is tracked through the leads (50+/month) and conversion KPIs feeding store productivity. Threshold values are analyst recommendations pending board adoption — Management input required.</p>
+
+  <h3>Three downside scenarios (Layer 9)</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Dimension</th><th>1 · Temporary underperformance</th><th>2 · Serious operating underperformance</th><th>3 · Business failure / failed exit</th></tr>
+    <tr><td>Definition</td><td>Ramp 1–2 quarters late; revenue 75–90% of plan; margins near plan</td><td>Gate 1 failed after cure: revenue &lt; 75%, or GM &lt; 20%, or runway breach</td><td>Flagship fails materially; or business performs but no liquidity event by Y5–6</td></tr>
+    <tr><td>Capital deployed</td><td>≤ ₹4 Cr</td><td>≤ ₹4 Cr (Tranche 2 not released)</td><td>Up to ₹10 Cr — only if earlier gates were genuinely passed</td></tr>
+    <tr><td>Capital not yet released</td><td>₹6 Cr held</td><td>₹6 Cr held — released only on restructure or cancelled</td><td>Nil (post-T3) or held balance (pre-T3)</td></tr>
+    <tr><td>Available cash</td><td>Reserves + trading cash</td><td>Undrawn reserves (~₹0.35 Cr) + realisations</td><td>Modelled Y5 cash ₹11.5 Cr if plan held; materially less in failure — actual balance governs</td></tr>
+    <tr><td>Inventory &amp; asset position</td><td>Inventory ~₹0.75–1.0 Cr; fit-out ₹2.20 Cr at cost</td><td>Inventory realisable at discount; fit-out largely sunk <span class="chip a">valuation required</span></td><td>Full register (Table 7); realisation below book likely</td></tr>
+    <tr><td>Estimated liabilities</td><td>Trade creditors in normal cycle</td><td>Creditors + lease obligations <span class="chip r">lease terms TBC</span></td><td>Creditors, lease breakage, employee dues — rank ahead of shareholders</td></tr>
+    <tr><td>Corrective action</td><td>Cure plan; marketing/conversion push; cost control; gate re-test next quarter</td><td>Stop-loss: freeze expansion &amp; purchases; downsize to B2B-led model; management change rights; restructure tranche size/terms</td><td>Orderly wind-down or distressed sale; preserve cash; realise stock and assets; statutory processes</td></tr>
+    <tr><td>Investor rights</td><td>Information + conditions on release</td><td>Hold/reduce/cancel tranches; reserved matters; audit rights; board escalation</td><td>Preference ranks ahead of founders in any equity distribution; audit and inspection; enforcement of documented rights</td></tr>
+    <tr><td>Restructuring options</td><td>Timeline re-baseline</td><td>Reduced tranche, revised milestones, enhanced governance, founder ratchet</td><td>Debt-free platform sale; asset sale; merger into parent at arm’s length</td></tr>
+    <tr><td>Sale / refinancing pathways</td><td>—</td><td>Strategic sale of platform or B2B book; secondary sale of position</td><td>Strategic sale (even distressed, brand + factory link has value <span class="chip a">not quantified — validation required</span>); secondary; ₹8–12 Cr Y3+ debt headroom refinancing if performance held</td></tr>
+    <tr><td>Redemption fallback</td><td>—</td><td>—</td><td>Only after a genuine 9–12 month failed exit process, subject to Companies Act solvency and distributable-profit tests — never an unconditional put</td></tr>
+    <tr><td>Recovery limitations</td><td>Return delayed, not impaired (modelled)</td><td>Partial impairment of ₹4 Cr possible; recovery depends on realisable values</td><td><strong>Capital loss possible — see below</strong></td></tr>
+  </table></div>
+
+  <div class="tablewrap"><table>
+    <caption>Table 6 — Downside intervention matrix</caption>
+    <tr><th>Risk event</th><th>Early-warning indicator</th><th>Immediate action</th><th>Capital-release consequence</th><th>Recovery action</th><th>Investor right</th></tr>
+    <tr><td>Revenue shortfall</td><td>Quarterly revenue &lt; 75% of plan</td><td>Corrective sales plan; cost deferral</td><td>Next tranche held</td><td>Re-test after cure quarter</td><td>Condition or refuse release</td></tr>
+    <tr><td>Margin erosion</td><td>Blended GM &lt; 20%</td><td>Pricing/mix action; RPT price re-benchmark</td><td>Hold until ≥ 21%</td><td>Margin-recovery plan audited</td><td>Consent to revised plan</td></tr>
+    <tr><td>Inventory build-up</td><td>&gt;180-day stock &gt; 10%</td><td>Purchase freeze; clearance programme</td><td>Inventory portion of tranche withheld</td><td>Realise stock; write-down disclosed</td><td>Audit rights</td></tr>
+    <tr><td>Cash-burn overrun</td><td>Runway &lt; 3 months</td><td>Cost action; stop discretionary spend</td><td>Hold; reserves reviewed</td><td>Bridge only with investor consent</td><td>Reserved matter</td></tr>
+    <tr><td>Fund diversion / RPT abuse</td><td>Reconciliation break; unapproved transfer</td><td>Freeze payments; independent audit</td><td>All releases suspended</td><td>Recovery from parties; legal action; bad-leaver consequences</td><td>Audit, enforcement, step-in per documents</td></tr>
+    <tr><td>Rollout delay</td><td>Opening &gt; 1 quarter late</td><td>Re-baseline plan</td><td>Release re-phased</td><td>—</td><td>Approval of new plan</td></tr>
+    <tr><td>Key-person loss</td><td>Founder/CXO exit</td><td>Succession activation</td><td>Hold until continuity restored</td><td>—</td><td>Board escalation</td></tr>
+    <tr><td>Failed exit</td><td>No mandate by M42</td><td>Escalation; advisor appointment</td><td>n/a (post-deployment)</td><td>Structured process; redemption fallback (conditional)</td><td>Exit-process rights</td></tr>
+  </table></div>
+
+  <h3>Asset backing and honest recovery values (Layer 5)</h3>
+  <div class="tablewrap"><table>
+    <caption>Table 7 — Asset and recovery register (₹ crore, at cost)</caption>
+    <tr><th>Asset category</th><th class="num">Investment</th><th>Ownership entity</th><th>Documentation</th><th>Insurance status</th><th>Estimated useful / recovery value</th><th>Independent validation</th></tr>
+    <tr><td>Showroom fit-out, displays, consultation zones</td><td class="num">2.25</td><td>EEE Lights (post-conversion) <span class="chip a">confirm</span></td><td>Fixed-asset register; invoices; engineer certificate</td><td><span class="chip r">Management input required</span></td><td>Largely site-specific; low liquidation value expected — <strong>do not treat as security</strong></td><td>Required — independent valuation</td></tr>
+    <tr><td>Smart-demo infrastructure</td><td class="num">0.40</td><td>EEE Lights</td><td>Asset register, serial mapping</td><td><span class="chip r">Required</span></td><td>Partially redeployable</td><td>Required</td></tr>
+    <tr><td>Technology / ERP</td><td class="num">0.30</td><td>EEE Lights</td><td>Licences, contracts</td><td>n/a</td><td>Minimal resale; operational value only</td><td>—</td></tr>
+    <tr><td>Inventory (BIS-certified stock)</td><td class="num">2.20</td><td>EEE Lights</td><td>ERP stock register, barcoded; GRNs</td><td><span class="chip r">Required</span></td><td>Recoverable at discount to cost; branded, warranted stock aids realisation</td><td>Required — realisation-rate evidence</td></tr>
+    <tr><td>Cash reserves (WC + contingency, undrawn)</td><td class="num">up to 2.90</td><td>EEE Lights — ring-fenced account</td><td>Bank statements, reconciliations</td><td>n/a</td><td>Recoverable at par to the extent undrawn</td><td>Auditor confirmation</td></tr>
+    <tr><td>Revenue-generation spend (marketing, B2B, recruitment)</td><td class="num">1.95</td><td>—</td><td>Invoices, payroll</td><td>n/a</td><td><strong>Expensed — not recoverable as an asset</strong>; value only via revenue created</td><td>—</td></tr>
+  </table></div>
+  <p class="caption">No liquidation percentages are asserted anywhere in this Report: recovery rates for fit-out and inventory require an independent valuation and realisation evidence before any figure is shown to investors. The register above is what makes recovery <em>auditable</em>; it does not make it <em>assured</em>.</p>
+
+  <div class="callout risk">
+    <p><strong>Honest capital-loss disclosure.</strong> Capital loss — not merely a return shortfall — can occur if: the flagship fails materially; assets realise below book value; working capital cannot be recovered; compliance failures trigger penalties or licence loss; fraud or diversion occurs; the exit market is unavailable; or later tranches are released despite failed milestones. The corresponding controls are: milestone gating and the M6 review (flagship); the asset register and independent valuation discipline (realisation); receivable/inventory policies and reserves (working capital); the compliance KPI and CS/CA certification (compliance); ring-fencing, dual authorisation and audit rights (fraud); early exit preparation and three pathways (exit market); and the objective gate scorecard with the No-Good-Money-After-Bad policy (release discipline). The modelled downside (26.1% project IRR / 16.7% investor IRR upfront) assumes gates were passed on genuine evidence — it is <em>not</em> a floor on outcomes, and the earlier report’s framing of downside as “a loss of return, not of capital” is withdrawn in favour of this disclosure.</p>
+  </div>
+</section>
+
+<!-- ============ 20 · EXIT ============ -->
+<section class="sec" id="s20">
+  <p class="eyebrow">Section 20</p>
+  <h2>Exit Strategy</h2>
+  <div class="cards">
+    <div class="card"><h4>Strategic sale</h4><p>Lighting / electrical / smart-home majors seeking South-India retail and manufacturing integration.</p></div>
+    <div class="card"><h4>Secondary sale</h4><p>Later-stage private equity or family office buying the position as the platform de-risks.</p></div>
+    <div class="card"><h4>PE recapitalisation</h4><p>Sponsor-led recap once EBITDA and multi-city proof support leverage (₹8–12 crore debt headroom by Year 3).</p></div>
+  </div>
+  <p>The exit is prepared, not hoped for: an exit-readiness workstream with advisors begins in Year 4, and the advisor-mandate check at Month 42 is a hard trigger — no mandate, and the Board escalates under the investor’s exit-process rights. Exit planning therefore begins before Year 5, while tranche gates are still live.</p>
+  <div class="callout flag"><p><strong>Validation item.</strong> Exit-multiple evidence — comparable transactions and a strategic buyer list — is required before the 7–9× range is presented as supported. Indian consumer/electrical deals are cited at 8–15×; the model uses 8.0× base and 7.0× floor. The absence of a Year-5 liquidity event remains the single largest return risk (see FAQ Q5).</p></div>
+</section>
+
+<!-- ============ 21 · RETURN WATERFALL ============ -->
+<section class="sec" id="s21">
+  <p class="eyebrow">Section 21 · Corrected</p>
+  <h2>Investor Return Waterfall — Recommended Staged Investor Protection Structure</h2>
+  <p>The structure formerly labelled “Option 4” is renamed the <strong>Recommended Staged Investor Protection Structure</strong>: a capped, staged, non-double-dip CCPS that deliberately trades upside for downside protection.</p>
+  <div class="tablewrap"><table>
+    <caption>Instrument terms (proposed — definitive documents govern)</caption>
+    <tr><th>Term</th><th>Provision</th></tr>
+    <tr><td>Investment</td><td>Up to ₹10 crore CCPS, after LLP → Private Limited conversion</td></tr>
+    <tr><td>Tranches</td><td>₹4 crore closing · ₹3 crore ~M12 · ₹3 crore ~M24 — milestone-gated (Section 12)</td></tr>
+    <tr><td>Preferred return</td><td>15% per annum, cumulative, compounded annually — paid first in the waterfall</td></tr>
+    <tr><td>Participation</td><td>45% of residual proceeds after the preference — residual basis only, never gross (“double-dip” is a walk-away)</td></tr>
+    <tr><td>Return cap</td><td>3.2× MOIC aggregate; value above the cap shared 20% investor / 80% founders</td></tr>
+    <tr><td>Anti-dilution</td><td>Broad-based weighted-average only, capped; ESOP pool excluded</td></tr>
+    <tr><td>Redemption</td><td>Fallback only after a genuine 9–12 month failed exit process + Companies Act solvency tests</td></tr>
+    <tr><td>Debt</td><td>None at closing — Year-1 hypothetical DSCR of 0.16× shows the ramp cannot service debt (bankability conclusion, not preference)</td></tr>
+  </table></div>
+
+  <h3>How every IRR in this Report is calculated</h3>
+  <ol>
+    <li><strong>Cash outflows:</strong> ₹4 crore at closing (t=0), ₹3 crore at Month 12, ₹3 crore at Month 24.</li>
+    <li><strong>Terminal value:</strong> Year-5 exit equity = Year-5 EBITDA × exit multiple × (1 − 2.5% costs); net debt zero; no credit for the ₹11.5 crore modelled surplus cash.</li>
+    <li><strong>Project IRR:</strong> IRR of the staged outflows against the full Year-5 equity value — what the project earns on capital as deployed. <em>Never an investor return.</em></li>
+    <li><strong>Investor IRR:</strong> the exit value passed through the waterfall — 15% preference first, then 45% residual participation, then the 3.2× cap with a 20% share above it. Quoted on both an upfront basis (all ₹10 crore at t=0) and a staged basis (actual tranche timing); the staged basis is higher because capital is outstanding for less time.</li>
+  </ol>
+
+  <div class="tablewrap"><table>
+    <caption>Corrected scenario table — cap applied consistently (₹ crore)</caption>
+    <tr><th>Scenario</th><th class="num">Y5 EBITDA</th><th class="num">Multiple</th><th class="num">Exit equity</th><th class="num">Uncapped proceeds</th><th class="num">Capped proceeds</th><th class="num">MOIC</th><th class="num">Investor IRR (upfront)</th><th class="num">Investor IRR (staged)</th><th class="num">Project IRR (staged)</th></tr>
+    <tr><td>Downside</td><td class="num">4.5</td><td class="num">6.0×</td><td class="num">26.3</td><td class="num">21.7</td><td class="num">21.7 (cap n/a)</td><td class="num">2.17×</td><td class="num">16.8%</td><td class="num">20.4%</td><td class="num">26.1%</td></tr>
+    <tr><td>Project floor case</td><td class="num">5.35</td><td class="num">7.0×</td><td class="num">36.5</td><td class="num">26.2</td><td class="num">26.2 (cap n/a)</td><td class="num">2.62×</td><td class="num">21.3%</td><td class="num">26.0%</td><td class="num">36.1%</td></tr>
+    <tr><td><strong>Base</strong></td><td class="num">7.0</td><td class="num">8.0×</td><td class="num">54.6</td><td class="num">34.4</td><td class="num"><strong>32.5</strong></td><td class="num"><strong>3.25×</strong></td><td class="num"><strong>26.6%</strong></td><td class="num"><strong>32.4%</strong></td><td class="num">49.3%</td></tr>
+    <tr><td>Upside</td><td class="num">9.5</td><td class="num">9.5×</td><td class="num">88.0</td><td class="num">49.4</td><td class="num">35.5</td><td class="num">3.55×</td><td class="num">28.8%</td><td class="num">35.2%</td><td class="num">66.5%</td></tr>
+  </table></div>
+  <p><strong>Base-case waterfall, cap applied:</strong> exit equity ₹54.6 crore → preference ₹17.9 crore → residual pool ₹36.7 crore → investor participation (45%) ₹16.5 crore → uncapped investor total ₹34.4 crore (3.44×) → <strong>cap binds</strong>: 3.2× = ₹32.0 crore plus 20% of the ₹2.4 crore excess = <strong>₹32.5 crore investor / ₹22.1 crore founders</strong>.</p>
+  <div class="callout risk"><p><strong>The correction that matters.</strong> The earlier report quoted base proceeds of ₹34.4 crore (3.44×) and “37.7% upside IRR” <em>without applying its own 3.2× cap</em>, and claimed “36%+ is upside-linked”. With the cap applied as drafted, investor-level IRR cannot exceed ~28.8% upfront / ~35.2% staged in any published scenario — <strong>the 36% investor-level outcome is unreachable under the current cap</strong>. The 36% figure survives only as a project-level floor scenario (36.1%). Resolution required in drafting, with two honest paths: (a) keep the 3.2× cap and present investor economics as ~26.6% upfront / ~32.4% staged at base; or (b) raise or remove the cap if 36% investor-level economics are the commercial intent. This must be resolved before signing. <span class="chip a">Legal drafting required</span></p></div>
+  <p class="caption">The earlier “3.6× MOIC” shorthand could not be reproduced from any published figure (project multiple is 5.46× gross; investor MOIC is 3.25× capped / 3.44× uncapped at base) and is withdrawn. NPV of base-case project flows: ₹18.3 crore at 15%; ₹9.6 crore at 25%; +₹3.9 crore even at a 36% discount rate. All returns are targets or scenarios — none is guaranteed.</p>
+</section>
+
+<!-- ============ 22 · LEGAL & REGULATORY ============ -->
+<section class="sec" id="s22">
+  <p class="eyebrow">Section 22</p>
+  <h2>Legal and Regulatory Conditions</h2>
+  <p>The correct investible legal entity must exist before any funds move. The following are <strong>pre-closing conditions</strong> — none is optional:</p>
+  <div class="tablewrap"><table>
+    <tr><th>Condition</th><th>Status</th><th>Gate</th></tr>
+    <tr><td>LLP → Private Limited conversion (written legal, tax and CS opinion)</td><td><span class="chip a">In progress</span></td><td>Before signing</td></tr>
+    <tr><td>Registered Valuer report (issue pricing) + net-debt confirmation</td><td><span class="chip a">Engaged</span></td><td>Before term sheet</td></tr>
+    <tr><td>Confirmed capitalisation table; shareholding and beneficial-ownership disclosure</td><td><span class="chip r">Management input required</span></td><td>Before term sheet</td></tr>
+    <tr><td>Corporate approvals (board / shareholder resolutions for the raise)</td><td><span class="chip a">Legal drafting required</span></td><td>Before closing</td></tr>
+    <tr><td>CCPS terms under the Companies Act, 2013 (preference, participation, cap, anti-dilution)</td><td><span class="chip a">Legal drafting required</span></td><td>Before signing</td></tr>
+    <tr><td>Shareholders’ agreement + Articles-of-Association amendments embedding investor rights</td><td><span class="chip a">Legal drafting required</span></td><td>Before closing</td></tr>
+    <tr><td>Tax and legal opinions on structure and instrument</td><td><span class="chip a">Required</span></td><td>Before closing</td></tr>
+    <tr><td>Transfer-pricing study for parent supply</td><td><span class="chip a">Commissioned pre-closing</span></td><td>Before closing</td></tr>
+    <tr><td>Regulatory licences: retail licences, shop &amp; establishment, local permits</td><td><span class="chip r">Management input required</span></td><td>Before closing</td></tr>
+    <tr><td>Investor rights documentation (information, audit, reserved matters, exit process)</td><td><span class="chip a">Legal drafting required</span></td><td>Before closing</td></tr>
+  </table></div>
+  <p class="caption">Anti-dilution: broad-based weighted-average only, capped; ESOP pool excluded. Participation is residual after preference — a gross-basis “double-dip” is a walk-away. Redemption is exit-conditioned and subject to Companies Act solvency tests — never an unconditional put. Investor rights exist only once drafted into definitive documents; none is asserted as legally enforceable today.</p>
+</section>
+
+<!-- ============ 23 · MANAGEMENT EXECUTION PLAN ============ -->
+<section class="sec" id="s23">
+  <p class="eyebrow">Section 23</p>
+  <h2>Management Execution Plan</h2>
+  <h3>Post-closing 30-60-90</h3>
+  <div class="cards">
+    <div class="card"><h4>Days 1–30 · Foundations</h4><p>Dedicated account and mandates live; use-of-funds plan certified; fit-out contracts awarded (₹2.00 Cr); MIS/ERP implementation begins; recruitment starts; baseline MIS to investor.</p></div>
+    <div class="card"><h4>Days 31–60 · Build</h4><p>Opening-inventory orders under PO discipline (₹0.75 Cr T1); smart-demo zones installed; launch campaign in production; SOPs and CRM lead handling operational.</p></div>
+    <div class="card"><h4>Days 61–90 · Launch</h4><p>Calicut Mega opens; launch campaign live (50+ leads/month tracked); first B2B proposals (&lt;24h turnaround); first monthly KPI review against ramp.</p></div>
+  </div>
+  <h3>Year plan and roadmap</h3>
+  <p>Q1 launch → Q2 ramp and Month-6 review (proceed/modify) → Q3 steady-state test vs ₹0.50 crore/month → Q4 Gate 1. Years 2–3: replicate via gated Minis, make B2B repeatable, reach FCF-positive; Year 4: exit readiness; Year 5: liquidity event. Roadmap: <em>Prove → Replicate → Compound → Prepare → Exit</em> — every stage gated, none scheduled on hope.</p>
+  <p class="caption">Operating KPIs (management framework FY 2026–27): 95% project-completion efficiency · 90%+ customer satisfaction · 90%+ employee retention · 100% GST &amp; compliance accuracy · &lt;24h technical-proposal turnaround · 50+ leads/month.</p>
+</section>
+
+<!-- ============ 24 · REPORTING DASHBOARD ============ -->
+<section class="sec" id="s24">
+  <p class="eyebrow">Section 24 · Template</p>
+  <h2>Investor Reporting Dashboard</h2>
+  <p>The one-page quarterly view the Board and investor receive — every number traceable to the MIS pack, every field mapped to a KPI threshold or gate test. Nothing is reported that isn’t governed; nothing is governed that isn’t reported.</p>
+  <div class="stats">
+    <div class="stat"><b>₹ __ Cr · __%</b><span>Revenue vs plan</span></div>
+    <div class="stat"><b>__._%</b><span>Gross margin vs plan</span></div>
+    <div class="stat"><b>Down / Base / Up</b><span>EBITDA scenario band</span></div>
+    <div class="stat"><b>₹ __ Cr · __ mo</b><span>Cash &amp; runway</span></div>
+  </div>
+  <div class="cards">
+    <div class="card"><h4>Store &amp; engine detail</h4><p>Store productivity vs ramp curve · engine split (retail / B2B / smart) · inventory ageing vs limits · leads &amp; conversion · proposal turnaround.</p></div>
+    <div class="card"><h4>Fund control</h4><p>Use-of-funds vs register (variance by cost head) · bank reconciliation status · reserve draws with memos · related-party schedule and advances vs cap.</p></div>
+    <div class="card"><h4>Governance &amp; milestones</h4><p>RAG board (Section 19) · milestone status vs next gate · compliance attestations · risk-register movements · exit-readiness tracker (from Y4).</p></div>
+  </div>
+</section>
+
+<!-- ============ 25 · FAQ ============ -->
+<section class="sec" id="s25">
+  <p class="eyebrow">Section 25</p>
+  <h2>Frequently Asked Investor Questions</h2>
+  <h3>Q1. How is my money protected if the business does not perform? <span class="chip n">The central question</span></h3>
+  <p>Through structure, not assurances: only ₹4 crore is exposed until audited evidence passes Gate 1; funds sit in a ring-fenced account spent only against an approved register; use of funds is verified by bank records, MIS and audited certificates; reserves protect the runway; early-warning triggers stop expansion before losses compound; the preference ranks ahead of founders at exit; and if milestones fail, the remaining ₹6 crore simply does not release. Protection is real but bounded — business risk remains, and the capital-loss scenarios are disclosed in Section 19.</p>
+  <h3>Q2. Why believe a ₹12 → ₹62 crore plan?</h3>
+  <p>It is a restated plan (Year 1 cut from ₹18 to ₹12 crore), it rides three engines and a 6-month ramp, and the return case does not need all of it — the project-level 36% floor survives Year-5 revenue of ~₹50 crore. The remaining test is the bottom-up EBITDA rebuild (pre-closing action).</p>
+  <h3>Q3. What happens if the flagship underperforms?</h3>
+  <p>Exposure stops at ₹4 crore. The Month-6 review forces a proceed/modify decision; Gate 1 tests audited thresholds at ~Month 12; failure triggers hold, reduce, restructure or cancel — the No-Good-Money-After-Bad policy.</p>
+  <h3>Q4. Is the 36% IRR real?</h3>
+  <p>It is a <strong>project-level target scenario</strong>, never a guarantee — and it is not the investor-level base case. With the 3.2× cap applied as drafted, investor economics are ~26.6% upfront / ~32.4% staged at base and cannot exceed ~28.8% upfront even in the upside. If 36% investor-level economics are the commercial intent, the cap must change in drafting (Section 21).</p>
+  <h3>Q5. What is the single biggest risk?</h3>
+  <p>Exit timing. The return is exit-led; no Year-5 liquidity event is the critical risk. Mitigation is structural: exit readiness from Year 4, the Month-42 mandate check, three pathways, and a conditional redemption fallback — never an unconditional put.</p>
+  <h3>Q6. How do I know the money is spent as promised?</h3>
+  <p>A dedicated account, dual authorisation, PO-before-payment, monthly reconciliation, quarterly MIS against the use-of-funds register, audited certificates at each gate, and deviation as a reserved matter.</p>
+  <h3>Q7. What about the related-party supply from the parent?</h3>
+  <p>~60% of product value is inter-company. It runs under eleven controls: arm’s-length TP study, annual benchmarking, PO discipline, capacity validation, advance caps, quarterly reconciliation and statutory disclosure (Section 15).</p>
+  <h3>Q8. What does the founder make — and why does that matter?</h3>
+  <p>₹22.1 crore at base case with the cap applied (55% of residual after preference, plus 80% above the cap). Alignment is preserved through the hold: the founder wins by making the exit happen, and founder liquidity before investor exit is restricted.</p>
+  <h3>Q9. What could make me lose capital, not just return?</h3>
+  <p>Material flagship failure, assets realising below book, unrecoverable working capital, compliance failure, fraud or diversion, an unavailable exit market, or tranches released despite failed gates. Each has a named control (Section 19) — controls reduce these risks; they do not eliminate them.</p>
+  <h3>Q10. What must I see before signing?</h3>
+  <p>The pre-closing checklist in Section 26 — valuation report, EBITDA rebuild, conversion opinion, TP study, exit-multiple evidence, cap-drafting resolution and the reconciled use-of-funds certificate chief among them.</p>
+</section>
+
+<!-- ============ 26 · PRE-CLOSING CHECKLIST ============ -->
+<section class="sec" id="s26">
+  <p class="eyebrow">Section 26</p>
+  <h2>Pre-Closing Action Checklist</h2>
+  <div class="tablewrap"><table>
+    <caption>Table 8 — Pre-closing investor protection checklist</caption>
+    <tr><th>Requirement</th><th>Evidence required</th><th>Responsible party</th><th>Deadline</th><th>Status</th><th>Investment consequence</th></tr>
+    <tr><td>Registered Valuer report + net-debt confirmation</td><td>Valuation report; CA certificate</td><td>Valuer / CFO</td><td>Before term sheet</td><td><span class="chip a">Open</span></td><td>No term sheet without it</td></tr>
+    <tr><td>Bottom-up Year-5 EBITDA rebuild</td><td>Store-level model, assumptions documented</td><td>CFO / analyst</td><td>Before credit approval</td><td><span class="chip a">Open</span></td><td>No credit approval</td></tr>
+    <tr><td>LLP → Pvt. Ltd. conversion opinion</td><td>Written legal, tax, CS opinions</td><td>CS / counsel</td><td>Before signing</td><td><span class="chip a">In progress</span></td><td>No CCPS issuance</td></tr>
+    <tr><td>Transfer-pricing study (parent supply)</td><td>TP report + benchmarks</td><td>CA / tax advisor</td><td>Before closing</td><td><span class="chip a">Commissioned</span></td><td>No closing</td></tr>
+    <tr><td>Exit-multiple evidence</td><td>Comparables + strategic buyer list</td><td>CFO / advisor</td><td>Before term sheet</td><td><span class="chip a">Open</span></td><td>Exit assumptions unsupported</td></tr>
+    <tr><td>Return-cap mechanics + residual participation resolved</td><td>Term-sheet drafting</td><td>Counsel</td><td>Before signing</td><td><span class="chip r">Critical — see Section 21</span></td><td>Walk-away if unresolved</td></tr>
+    <tr><td>Reconciled use-of-funds certificate (₹4/₹3/₹3)</td><td>Certified schedule per Section 11</td><td>CFO / auditor</td><td>Before closing</td><td><span class="chip a">Drafted in this revision</span></td><td>Condition precedent to T1</td></tr>
+    <tr><td>Dedicated account + bank-control policy</td><td>Account opening; board mandate; signatory matrix</td><td>CFO / Board</td><td>At closing</td><td><span class="chip a">Open</span></td><td>Condition precedent to T1</td></tr>
+    <tr><td>Cap table + beneficial-ownership disclosure</td><td>Certified register</td><td>CS</td><td>Before term sheet</td><td><span class="chip r">Management input required</span></td><td>No term sheet</td></tr>
+    <tr><td>Corporate approvals; SHA + AoA amendments; CCPS terms</td><td>Resolutions; executed documents</td><td>Counsel / CS</td><td>Before closing</td><td><span class="chip a">Drafting</span></td><td>No closing</td></tr>
+    <tr><td>Opex line-item split; working-capital day assumptions; engine-level revenue split</td><td>Data-room schedules</td><td>CFO</td><td>Data room</td><td><span class="chip a">Open</span></td><td>Credit approval at risk</td></tr>
+    <tr><td>Parent capacity statement + sourcing records; capex quotations</td><td>Capacity letter; utilisation history; quotes</td><td>CEO / plant / projects</td><td>Data room</td><td><span class="chip a">Open</span></td><td>Supply &amp; capex assumptions unsupported</td></tr>
+    <tr><td>Insurance programme for funded assets and stock</td><td>Policy schedule</td><td>CFO</td><td>Before T1 deployment</td><td><span class="chip r">Management input required</span></td><td>Asset protection incomplete</td></tr>
+    <tr><td>Retail licences, shop &amp; establishment, permits</td><td>Licence copies</td><td>CS / Admin</td><td>Before launch</td><td><span class="chip r">Management input required</span></td><td>Launch at risk</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 27 · RECOMMENDATION ============ -->
+<section class="sec" id="s27">
+  <p class="eyebrow">Section 27</p>
+  <h2>Final Investment Recommendation</h2>
+  <div class="callout"><p><strong>Proceed to term sheet on the Recommended Staged Investor Protection Structure</strong> — up to ₹10 crore in three milestone-gated CCPS tranches of ₹4/₹3/₹3 crore — conditional on completion of every pre-closing action in Section 26, including resolution of the return-cap drafting.</p></div>
+  <p><strong>The case for:</strong> real starting assets (factory, products, brand, team); a wide-open organised slot in a structurally growing market; project economics with headroom (49.3% base project IRR; the project-level 36% floor survives a 24% EBITDA miss and a below-base multiple); and a structure that does the protecting — staging, ring-fencing, preference, reserves, gates and honest downside disclosure.</p>
+  <p><strong>The honest boundary:</strong> investor-level economics with the cap applied are ~26.6% upfront / ~32.4% staged at base — deliberately below project economics because the waterfall trades upside for protection. The decisive risks are exit-dependent and structural, addressed in drafting rather than hoped away. Capital protection is structured; business risk remains.</p>
+  <p class="caption">This recommendation is analytical, not advisory; each investor must rely on its own diligence and professional advice (Section 02).</p>
+</section>
+
+<!-- ============ 28 · APPENDICES ============ -->
+<section class="sec" id="s28">
+  <p class="eyebrow">Section 28</p>
+  <h2>Appendices and Supporting Evidence Register</h2>
+  <p>The full supporting set is maintained as separate controlled documents accompanying this Report:</p>
+  <ul>
+    <li><strong>Investor Capital Protection Memorandum</strong> — the focused 5–10 page answer to “how will the ₹10 crore be protected?”</li>
+    <li><strong>Investor Question-and-Answer Note</strong> — the direct question, 90-second answer, detailed committee answer and follow-ups.</li>
+    <li><strong>Revision and Correction Log</strong> — every change from the July 2026 report, with reasons and evidence required. No figure was silently corrected.</li>
+    <li><strong>Management Information and Evidence Checklist</strong> — every missing quotation, policy, legal document, valuation, audit certificate, insurance record, contract, transfer-pricing document, asset record and financial assumption required before final investor circulation.</li>
+  </ul>
+  <h3>Abbreviations</h3>
+  <p class="caption">B2B Business-to-Business · BIS Bureau of Indian Standards · CA Chartered Accountant · CAGR Compound Annual Growth Rate · CCPS Compulsorily Convertible Preference Shares · COGS Cost of Goods Sold · CRM Customer Relationship Management · CS Company Secretary · DSCR Debt Service Coverage Ratio · EBITDA Earnings Before Interest, Taxes, Depreciation and Amortisation · ERP Enterprise Resource Planning · ESOP Employee Stock Ownership Plan · FCF Free Cash Flow · GRN Goods Received Note · GST Goods and Services Tax · IP Intellectual Property · IRR Internal Rate of Return · KPI Key Performance Indicator · LED Light-Emitting Diode · LLP Limited Liability Partnership · MIS Management Information System · MOIC Multiple on Invested Capital · NPV Net Present Value · NWC Net Working Capital · P&amp;L Profit &amp; Loss · PAT Profit After Tax · PO Purchase Order · RAG Red-Amber-Green · RPT Related-Party Transaction · SHA Shareholders’ Agreement · TP Transfer Pricing · WDV Written-Down Value</p>
+  <p class="caption" style="margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem">Electric Edge Engineering Private Limited · Kozhikode, Kerala · Revised Investor Project Report · July 2026 · Strictly Private &amp; Confidential · End of Report</p>
+</section>
+
+</div>

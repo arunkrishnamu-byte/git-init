@@ -1,0 +1,159 @@
+/* ============================================================
+   Claude Design System — EEE Lights Investor Documents
+   Token-first: components style through tokens only.
+   Light = ivory/cloud/ink/Crail. Dark = re-tokened, not inverted.
+   ============================================================ */
+
+:root {
+  /* Grounds */
+  --paper: #FAF9F5;        /* page ground (ivory) */
+  --panel: #F0EEE6;        /* raised panel (cloud) */
+  --panel-2: #E9E6DB;      /* deeper panel */
+  --line: #DDD8CB;         /* hairlines, table rules */
+
+  /* Ink */
+  --ink: #141413;          /* primary text */
+  --muted: #6B675F;        /* secondary text, warm grey */
+  --faint: #8F8A80;        /* captions, footers */
+
+  /* Accent — Crail */
+  --accent: #C6613F;
+  --accent-ink: #A34E31;   /* accent on light panels, AA */
+  --accent-wash: #F3E3DA;  /* accent tint ground */
+
+  /* Semantic (distinct from accent) */
+  --good: #4E7A57;
+  --good-wash: #E4EDE4;
+  --warn: #A87B2F;
+  --warn-wash: #F2E9D6;
+  --crit: #A23B2E;
+  --crit-wash: #F2DFDA;
+
+  /* Type */
+  --serif: Georgia, "Times New Roman", "Noto Serif", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  /* Scale (1.25 ratio on 17px base) */
+  --t-xxl: 2.6rem;  /* cover title */
+  --t-xl: 1.9rem;   /* part titles */
+  --t-lg: 1.45rem;  /* section titles */
+  --t-md: 1.15rem;  /* subheads */
+  --t-base: 1rem;
+  --t-sm: 0.875rem;
+  --t-xs: 0.78rem;
+
+  --measure: 70ch;
+  --radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #262624; --panel: #30302E; --panel-2: #3A3936; --line: #4A4842;
+    --ink: #F0EEE6; --muted: #B8B2A7; --faint: #948E83;
+    --accent: #E08B66; --accent-ink: #E39B7B; --accent-wash: #453630;
+    --good: #7FAF88; --good-wash: #2F3B31;
+    --warn: #D2A756; --warn-wash: #40382A;
+    --crit: #D97F6F; --crit-wash: #43302C;
+  }
+}
+:root[data-theme="light"] {
+  --paper: #FAF9F5; --panel: #F0EEE6; --panel-2: #E9E6DB; --line: #DDD8CB;
+  --ink: #141413; --muted: #6B675F; --faint: #8F8A80;
+  --accent: #C6613F; --accent-ink: #A34E31; --accent-wash: #F3E3DA;
+  --good: #4E7A57; --good-wash: #E4EDE4;
+  --warn: #A87B2F; --warn-wash: #F2E9D6;
+  --crit: #A23B2E; --crit-wash: #F2DFDA;
+}
+:root[data-theme="dark"] {
+  --paper: #262624; --panel: #30302E; --panel-2: #3A3936; --line: #4A4842;
+  --ink: #F0EEE6; --muted: #B8B2A7; --faint: #948E83;
+  --accent: #E08B66; --accent-ink: #E39B7B; --accent-wash: #453630;
+  --good: #7FAF88; --good-wash: #2F3B31;
+  --warn: #D2A756; --warn-wash: #40382A;
+  --crit: #D97F6F; --crit-wash: #43302C;
+}
+
+/* ---------- Base ---------- */
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  margin: 0;
+}
+.doc { max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+p, ul, ol { max-width: var(--measure); }
+a { color: var(--accent-ink); text-decoration-color: var(--line); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: var(--t-xxl); margin: 0.5rem 0; letter-spacing: -0.01em; }
+h2 { font-size: var(--t-lg); margin: 0 0 0.75rem; }
+h3 { font-size: var(--t-md); margin: 1.75rem 0 0.5rem; }
+.eyebrow {
+  font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent-ink); margin: 0 0 0.4rem;
+}
+.kicker { color: var(--muted); font-size: var(--t-md); max-width: var(--measure); }
+.caption, figcaption { font-size: var(--t-xs); color: var(--faint); max-width: var(--measure); }
+
+/* ---------- Section scaffold ---------- */
+section.sec { border-top: 1px solid var(--line); padding: 2.5rem 0 1.5rem; }
+section.sec:first-of-type { border-top: 0; }
+
+/* ---------- Stat tiles ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
+.stat { background: var(--panel); border-radius: var(--radius); padding: 0.9rem 1rem; }
+.stat b { display: block; font-family: var(--serif); font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.stat span { font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- Tables ---------- */
+.tablewrap { overflow-x: auto; margin: 1.25rem 0; border: 1px solid var(--line); border-radius: var(--radius); }
+table { border-collapse: collapse; width: 100%; font-size: var(--t-sm); }
+caption { text-align: left; font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 0.7rem 0.9rem 0.3rem; }
+th { font-family: var(--sans); font-size: var(--t-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: left; background: var(--panel); }
+th, td { padding: 0.55rem 0.9rem; border-top: 1px solid var(--line); vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 700; background: var(--panel); }
+
+/* ---------- Callouts ---------- */
+.callout { border-left: 3px solid var(--accent); background: var(--panel); border-radius: 0 var(--radius) var(--radius) 0; padding: 0.9rem 1.1rem; margin: 1.25rem 0; max-width: var(--measure); }
+.callout.flag { border-left-color: var(--warn); background: var(--warn-wash); }
+.callout.risk { border-left-color: var(--crit); background: var(--crit-wash); }
+.callout.good { border-left-color: var(--good); background: var(--good-wash); }
+.callout p:last-child { margin-bottom: 0; }
+
+/* ---------- Chips (status / RAG) ---------- */
+.chip { display: inline-block; font-family: var(--mono); font-size: var(--t-xs); padding: 0.1rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+.chip.g { background: var(--good-wash); color: var(--good); }
+.chip.a { background: var(--warn-wash); color: var(--warn); }
+.chip.r { background: var(--crit-wash); color: var(--crit); }
+.chip.n { background: var(--panel-2); color: var(--muted); }
+
+/* ---------- Cards ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.9rem; margin: 1.25rem 0; }
+.card { background: var(--panel); border-radius: var(--radius); padding: 1rem 1.1rem; }
+.card h4 { margin: 0 0 0.4rem; font-size: var(--t-base); }
+.card p { font-size: var(--t-sm); color: var(--muted); margin: 0; }
+
+/* ---------- Flow diagram (gate flow) ---------- */
+.flow { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: stretch; margin: 1.25rem 0; }
+.flow .node { flex: 1 1 9rem; background: var(--panel); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 0.7rem 0.8rem; font-size: var(--t-xs); }
+.flow .node b { display: block; font-family: var(--serif); font-size: var(--t-base); margin-bottom: 0.2rem; }
+
+/* ---------- Cover ---------- */
+.cover { padding: 3.5rem 0 2.5rem; border-bottom: 2px solid var(--ink); }
+.cover .brand { font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+/* ---------- Print ---------- */
+@media print {
+  body { font-size: 11pt; }
+  .tablewrap { overflow: visible; border: none; }
+  section.sec { break-inside: avoid-page; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
