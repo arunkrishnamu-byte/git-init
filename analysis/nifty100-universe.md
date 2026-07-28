@@ -1,5 +1,13 @@
 # Long-term universe: the Nifty 100, organized for use
 
+**Superseded by verified data:** the constituent list below was reconstructed
+from memory and is a fallback. The user has since supplied the actual
+screener.in export — see [`nifty100-fundamentals-screen.md`](nifty100-fundamentals-screen.md)
+for the verified 100-name list with real quality/valuation data and tiers, and
+the linked artifact for a sortable/filterable version. This file's sector-map
+and **process** below (universe → screen → zone → position, 8–15 cap) is still
+the operative methodology.
+
 **Purpose:** the fishing pool for direct-stock ideas — NOT a buy list. The
 process stays: universe → quality screen (ROCE/ROE, debt, growth) → valuation
 zone → position. Hold 8–15 direct names at maturity, ever.

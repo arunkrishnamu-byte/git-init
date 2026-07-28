@@ -1,0 +1,418 @@
+<title>Nifty 100 — Fundamentals Screen</title>
+<style>
+  :root{
+    --ink:#142028; --ink-soft:#4B5760; --paper:#EFF1EE; --surface:#FFFFFF;
+    --surface-2:#F6F7F4; --line:#DBDDD6; --accent:#2C5B6B; --accent-soft:#E3EAEC;
+    --good:#1B7A4A; --good-bg:#E3F1E8; --watch:#8A6200; --watch-bg:#FBF0D9;
+    --avoid:#B5322A; --avoid-bg:#FBE7E4; --shadow:0 1px 2px rgba(20,32,40,.06),0 1px 1px rgba(20,32,40,.04);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#E7E7E0; --ink-soft:#A8AFA9; --paper:#14181A; --surface:#1B2023;
+      --surface-2:#20262A; --line:#333A3D; --accent:#6EA7B8; --accent-soft:#213238;
+      --good:#4FBE8A; --good-bg:#173226; --watch:#D9AE49; --watch-bg:#332A12;
+      --avoid:#E3796B; --avoid-bg:#331F1C; --shadow:0 1px 2px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#E7E7E0; --ink-soft:#A8AFA9; --paper:#14181A; --surface:#1B2023;
+    --surface-2:#20262A; --line:#333A3D; --accent:#6EA7B8; --accent-soft:#213238;
+    --good:#4FBE8A; --good-bg:#173226; --watch:#D9AE49; --watch-bg:#332A12;
+    --avoid:#E3796B; --avoid-bg:#331F1C; --shadow:0 1px 2px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"]{
+    --ink:#142028; --ink-soft:#4B5760; --paper:#EFF1EE; --surface:#FFFFFF;
+    --surface-2:#F6F7F4; --line:#DBDDD6; --accent:#2C5B6B; --accent-soft:#E3EAEC;
+    --good:#1B7A4A; --good-bg:#E3F1E8; --watch:#8A6200; --watch-bg:#FBF0D9;
+    --avoid:#B5322A; --avoid-bg:#FBE7E4; --shadow:0 1px 2px rgba(20,32,40,.06),0 1px 1px rgba(20,32,40,.04);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    font-size:14.5px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:"SF Mono","Cascadia Code","Roboto Mono",Consolas,monospace; font-variant-numeric:tabular-nums;}
+  a{color:var(--accent);}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px;}
+
+  header.top{
+    padding:28px 20px 0; max-width:1180px; margin:0 auto;
+  }
+  .eyebrow{
+    font-size:11.5px; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--ink-soft); font-weight:600; margin:0 0 6px;
+  }
+  h1{
+    font-size:28px; font-weight:700; letter-spacing:-.01em; margin:0 0 8px;
+    text-wrap:balance;
+  }
+  .meta-line{
+    color:var(--ink-soft); font-size:13.5px; max-width:66ch; margin:0 0 22px;
+  }
+  .meta-line b{color:var(--ink); font-weight:600;}
+
+  .tiles{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:20px;
+  }
+  .tile{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; cursor:pointer; text-align:left; font:inherit; color:inherit;
+    display:flex; flex-direction:column; gap:2px; transition:box-shadow .15s, border-color .15s;
+  }
+  .tile:hover{box-shadow:var(--shadow);}
+  .tile[aria-pressed="false"]{opacity:.45;}
+  .tile .n{font-size:24px; font-weight:700; font-family:"SF Mono","Cascadia Code","Roboto Mono",Consolas,monospace;}
+  .tile .l{font-size:12px; color:var(--ink-soft); font-weight:600; letter-spacing:.02em;}
+  .tile.t-all{border-top:3px solid var(--accent);}
+  .tile.t-1{border-top:3px solid var(--good);}
+  .tile.t-2{border-top:3px solid var(--watch);}
+  .tile.t-3{border-top:3px solid var(--avoid);}
+  .tile.t-1 .n{color:var(--good);}
+  .tile.t-2 .n{color:var(--watch);}
+  .tile.t-3 .n{color:var(--avoid);}
+
+  .controls{
+    position:sticky; top:0; z-index:5; background:var(--paper);
+    padding:12px 0 12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    border-bottom:1px solid var(--line); margin-bottom:2px;
+  }
+  .controls input[type="search"], .controls select{
+    background:var(--surface); border:1px solid var(--line); color:var(--ink);
+    border-radius:8px; padding:8px 12px; font-size:13.5px; font-family:inherit;
+  }
+  .controls input[type="search"]{flex:1 1 220px; min-width:180px;}
+  .controls select{flex:0 0 auto;}
+  .controls input:focus, .controls select:focus, .tile:focus-visible, th button:focus-visible{
+    outline:2px solid var(--accent); outline-offset:1px;
+  }
+  .count{font-size:12.5px; color:var(--ink-soft); margin-left:auto; white-space:nowrap;}
+
+  .table-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface);}
+  table{width:100%; border-collapse:collapse; min-width:920px;}
+  thead th{
+    text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--ink-soft); font-weight:600; padding:10px 14px; border-bottom:1px solid var(--line);
+    background:var(--surface-2); position:sticky; top:49px;
+  }
+  thead th button{
+    background:none; border:none; color:inherit; font:inherit; text-transform:inherit;
+    letter-spacing:inherit; cursor:pointer; padding:0; display:flex; align-items:center; gap:4px;
+  }
+  thead th button .arrow{opacity:0; font-size:10px;}
+  thead th button.active .arrow{opacity:1; color:var(--accent);}
+  tbody td{padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top;}
+  tbody tr.row:hover{background:var(--surface-2);}
+  tbody tr.row{cursor:pointer;}
+  tbody tr:last-child td{border-bottom:none;}
+  .co{font-weight:600;}
+  .sym{color:var(--ink-soft); font-size:12px;}
+  .sector-tag{
+    font-size:11.5px; color:var(--ink-soft); background:var(--surface-2);
+    border:1px solid var(--line); border-radius:5px; padding:2px 7px; white-space:nowrap;
+  }
+  .num{white-space:nowrap;}
+
+  .badge{
+    display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600;
+    padding:3px 9px 3px 7px; border-radius:99px; white-space:nowrap;
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;}
+  .badge.t1{background:var(--good-bg); color:var(--good);}
+  .badge.t1 .dot{background:var(--good);}
+  .badge.t2{background:var(--watch-bg); color:var(--watch);}
+  .badge.t2 .dot{background:var(--watch);}
+  .badge.t3{background:var(--avoid-bg); color:var(--avoid);}
+  .badge.t3 .dot{background:var(--avoid);}
+
+  .detail-row td{
+    background:var(--surface-2); padding:14px 14px 18px; border-bottom:1px solid var(--line);
+  }
+  .detail-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .detail-grid h4{margin:0 0 4px; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft);}
+  .detail-grid p{margin:0; font-size:13.5px; line-height:1.55;}
+  .detail-grid .flag-none{color:var(--ink-soft);}
+  .detail-grid .flag-yes{color:var(--avoid);}
+  .chev{display:inline-block; transition:transform .15s; color:var(--ink-soft); margin-right:6px; font-size:11px;}
+  tr.row[aria-expanded="true"] .chev{transform:rotate(90deg);}
+
+  footer{margin-top:26px; font-size:12.5px; color:var(--ink-soft); max-width:78ch;}
+  footer p{margin:0 0 8px;}
+  footer strong{color:var(--ink);}
+
+  .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+
+  @media (max-width:640px){
+    .tiles{grid-template-columns:repeat(2,1fr);}
+    h1{font-size:22px;}
+    thead th{top:98px;}
+  }
+</style>
+
+<header class="top">
+  <p class="eyebrow">Nifty 100 · Long-term investment shortlist</p>
+  <h1>Fundamentals screen — all 100 constituents</h1>
+  <p class="meta-line">Compiled 28 July 2026 from the verified Nifty 100 constituent list. Every name priced on <b>quality</b> (ROE/ROCE, balance sheet) and <b>valuation</b> (P/E vs. own history or peers) — good-but-expensive is Tier&nbsp;2, not a buy signal. Tap a tile to filter, tap any row for the full note. This is a screen, not a buy list — see methodology below.</p>
+</header>
+
+<div class="wrap">
+  <div class="tiles" role="group" aria-label="Filter by tier">
+    <button class="tile t-all" id="tile-all" aria-pressed="true"><span class="n mono">100</span><span class="l">All constituents</span></button>
+    <button class="tile t-1" id="tile-1" aria-pressed="true"><span class="n mono">27</span><span class="l">Tier 1 — shortlist candidates</span></button>
+    <button class="tile t-2" id="tile-2" aria-pressed="true"><span class="n mono">43</span><span class="l">Tier 2 — watch, priced for it</span></button>
+    <button class="tile t-3" id="tile-3" aria-pressed="true"><span class="n mono">30</span><span class="l">Tier 3 — avoid for now</span></button>
+  </div>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search company or symbol…" aria-label="Search company or symbol">
+    <select id="sector" aria-label="Filter by sector">
+      <option value="">All sectors</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%"><button data-key="n">Company<span class="arrow">▾</span></button></th>
+          <th style="width:14%"><button data-key="g">Sector<span class="arrow">▾</span></button></th>
+          <th style="width:10%"><button data-key="pn">Price<span class="arrow">▾</span></button></th>
+          <th style="width:9%"><button data-key="en">P/E<span class="arrow">▾</span></button></th>
+          <th style="width:12%"><button data-key="rn">ROE/ROCE<span class="arrow">▾</span></button></th>
+          <th style="width:9%"><button data-key="t" class="active">Tier<span class="arrow">▾</span></button></th>
+          <th style="width:24%">Snapshot</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p><strong>Method:</strong> 11 parallel researchers (one per sector cluster) priced every constituent from public search snippets — screener.in direct access is blocked from the research environment that built this. Figures are trailing/approximate; ranges mean sources disagreed. ROE is used for financials, ROCE (or both) for industrials — not always apples-to-apples across rows.</p>
+    <p><strong>How to use this:</strong> own the full 100 passively via a Nifty 50 + Nifty Next 50 index fund pair. Direct positions come only from Tier 1, only once price sits inside a written valuation zone, capped at 8–15 names total, none above ~5% of assets. Full per-sector detail and a discussion of standout findings — the Adani group split, Vedanta's pledging figure, TCS's Tier 3 despite a 42.6% ROE — is in the companion write-up.</p>
+    <p>Not investment advice. Verify any single name on screener.in before acting.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var DATA = [
+    ["Axis Bank","AXISBANK","Banks","₹1,325","15.5x","15%","GNPA 1.28% / NNPA 0.33%, clean; ROE building as Citi integration matures.","None known.",1],
+    ["Bank of Baroda","BANKBARODA","Banks","₹247","6.9x","15.7%","GNPA 1.89% / NNPA 0.45%, improving; strong for a PSU bank.","Branch-level forex fraud case + minor RBI fine (~2023, resolved).",1],
+    ["Canara Bank","CANBK","Banks","₹127","6.0x","18.0%","GNPA improved 2.1%→1.6%, NNPA ~0.4%; highest ROE of the PSU set.","None known.",1],
+    ["HDFC Bank","HDFCBANK","Banks","₹780","15.8x","13.8%","Best-in-class GNPA 1.15% / NNPA 0.38%; ROE still normalizing post-merger.","None known.",1],
+    ["ICICI Bank","ICICIBANK","Banks","₹1,446","18.5x","17.9%","GNPA 1.58% / NNPA 0.39%; highest ROE among large private banks.","None known.",1],
+    ["Kotak Mahindra Bank","KOTAKBANK","Banks","₹399","20.6x","11.5%","Clean asset quality but ROE well below peers at the priciest multiple here.","RBI curbed digital onboarding / new cards Apr'24–Feb'25 (since lifted).",3],
+    ["Punjab National Bank","PNB","Banks","₹112","5.8x","12.3%","GNPA 2.95% still elevated (down from 3.95%); weakest profitability of PSU peers.","Legacy 2018 fraud case (long resolved); asset quality still laggard.",3],
+    ["State Bank of India","SBIN","Banks","₹1,015","11.6x","16.3%","Near-private-bank asset quality at scale; record profitability.","None known.",1],
+    ["Union Bank of India","UNIONBANK","Banks","₹175","6.9x","15.7%","GNPA 2.65% elevated but improving fast (−87bps YoY).","None known.",1],
+    ["HDFC AMC","HDFCAMC","Insurance & AMC","₹2,690","40.5x","31.8%","Dominant capital-light AMC, high sustained ROE, no asset-quality risk.","None known.",2],
+    ["HDFC Life Insurance","HDFCLIFE","Insurance & AMC","₹557","61x","11.1%","Weakest ROE of the three insurers/AMC here; P/E at ~40% discount to peer median.","None known.",3],
+    ["SBI Life Insurance","SBILIFE","Insurance & AMC","₹1,791","74x","13.7%","Best insurer ROE here, strong bancassurance franchise; P/E near own 10Y median.","None known.",2],
+    ["Bajaj Finance","BAJFINANCE","NBFC & Diversified Financial","₹1,048","35x","19–21%","Best-in-class diversified NBFC; FY26 growth guidance trimmed to 22–23%.","Mild FY25 unsecured/MFI stress; cut Karnataka MFI exposure ~35–40%.",2],
+    ["Bajaj Finserv","BAJAJFINSV","NBFC & Diversified Financial","₹1,913","31x","13%","Insurance + ~52% Bajaj Finance stake; consolidated ROE below pure-NBFC peers.","None known.",2],
+    ["Bajaj Holdings & Investment","BAJAJHLDNG","NBFC & Diversified Financial","₹10,299","11.8x","n/a (holdco)","Pure holding co: ~36.7% Bajaj Auto + ~41.6% Bajaj Finserv stakes.","None (holdco discount is structural, not distress).",1],
+    ["Cholamandalam Investment","CHOLAFIN","NBFC & Diversified Financial","₹1,753","25.7x","15%","AUM +23% YoY, profit +46% YoY.","Mild QoQ uptick in Stage-3 assets — worth watching.",1],
+    ["Indian Railway Finance Corp","IRFC","NBFC & Diversified Financial","₹87.4","16.5x","12–14%","Zero-NPA quasi-sovereign lender, but ROE trails PFC/REC on thin regulated spreads.","Near-total counterparty concentration in Indian Railways group.",3],
+    ["Jio Financial Services","JIOFIN","NBFC & Diversified Financial","₹235.7","75x","1.2%","Lending/insurance/AMC JVs still scaling; very low current profitability.","2023 demerger from Reliance; limited standalone track record.",3],
+    ["Muthoot Finance","MUTHOOTFIN","NBFC & Diversified Financial","₹3,446","16.2x","19.6%","Largest gold-loan NBFC; Stage-3 improved 2.25%→1.58%, AUM +51% YoY.","Gold-price/collateral sensitivity; tighter RBI gold-loan norms (2025).",1],
+    ["Power Finance Corp","PFC","NBFC & Diversified Financial","₹406.5","7.1x","20.4%","Power-infra lender; consolidated GNPA improved to 0.66%, NNPA 0.13%.","DISCOM overdues (Tamil Nadu, Rajasthan, Punjab); sector concentration.",1],
+    ["REC Ltd","RECLTD","NBFC & Diversified Financial","₹368.5","6.1x","20%","Power-infra lender; GNPA improved to ~0.88%, NNPA near-zero ~0.12%.","Power-sector/DISCOM concentration; long-duration rate sensitivity.",1],
+    ["Shriram Finance","SHRIRAMFIN","NBFC & Diversified Financial","₹1,044","24.5x","15.2%","CV/MSME NBFC serving the underbanked segment; healthy growth.","None known.",2],
+    ["Tata Capital","TATACAP","NBFC & Diversified Financial","₹355","46.5x","~18% (pre-IPO)","Diversified NBFC post Tata Motors Finance merger; Stage-3 improving.","Listed Oct 2025 — under 1 year of standalone trading history.",3],
+    ["HCL Technologies","HCLTECH","IT Services","₹1,167","18.7x","23.2%","Record $2.4bn Q1 deal bookings (highest-ever); Advanced AI revenue +62% YoY.","None known (sector-wide growth softness, not company-specific).",1],
+    ["Infosys","INFY","IT Services","₹1,080","14.4x","32.0%","~37% off 52-wk high; margin guidance held at 20–22% despite soft growth guide.","None known.",1],
+    ["LTIMindtree (LTM)","LTM","IT Services","₹4,380","25.5x","21.5%","Best growth in the pack: revenue +18% YoY, margin +121bps, attrition stable.","None known.",2],
+    ["Tata Consultancy Services","TCS","IT Services","₹2,269","15.8x","42.6%","Exceptional ROE, but growth stalled — TCV fell 20.8% QoQ.","12,000 planned job cuts (Jul 2025, ~2% of workforce); labour-ministry scrutiny.",3],
+    ["Tech Mahindra","TECHM","IT Services","₹1,561","30.6x","17.5% / 23.1%","Genuine turnaround: 11 straight quarters of margin improvement.","ROE still below large-cap peers; richest valuation in the batch.",2],
+    ["Wipro","WIPRO","IT Services","₹178.5","15.5x","15.8% / 27.6%","Weakest growth among large peers; margin at a 15-quarter low.","Persistent margin pressure, cautious client spending.",3],
+    ["Adani Energy Solutions","ADANIENSOL","Energy & Power","₹1,664","68.4x","9.4% / 9.7%","Returns well below the multiple paid; capex-heavy, just raised a dilutive QIP.","Adani group governance overhang.",3],
+    ["Adani Green Energy","ADANIGREEN","Energy & Power","₹1,378","117x","11.4% / 7.4%","Extremely rich multiple vs. weak ROCE; high leverage funding buildout.","Adani group overhang; US DOJ Nov'24 indictment re: solar-contract bribery.",3],
+    ["Adani Power","ADANIPOWER","Energy & Power","₹213.7","32.1x","21.2%","Good ROE but ~2x pricier than NTPC/Power Grid.","Adani group governance overhang.",3],
+    ["Bharat Petroleum Corp","BPCL","Energy & Power","₹310.2","~5–8x*","~0%","Q1 FY27 consolidated loss ₹1,873cr; earnings swing with crude/marketing margins.","OMC — govt fuel-pricing & LPG under-recovery dependence.",3],
+    ["Coal India","COALINDIA","Energy & Power","₹410.2","8–9x","29–38%","Net-cash PSU, ~6% dividend yield, cheap vs. peer median ~22x.","Long-term coal-demand/ESG transition risk.",1],
+    ["GAIL India","GAIL","Energy & Power","₹170.5","10.7x","11.8%","Just below the quality bar; low leverage, cheap valuation.","Govt-administered gas allocation/pricing; petrochemical volatility.",3],
+    ["Indian Oil Corp","IOC","Energy & Power","₹140.3","4.6x","6.5%","Weak profitability; volatile with the refining/marketing cycle.","OMC — govt fuel-pricing/subsidy dependence.",3],
+    ["NTPC","NTPC","Energy & Power","₹359","15.9x","13.1%","Near CERC-regulated ~15.5% equity-RoE; stable, largely contracted cash flows.","Coal-heavy generation mix — long-term ESG/transition risk.",1],
+    ["Oil & Natural Gas Corp","ONGC","Energy & Power","₹253.2","8.1x","11–13%","Below the quality bar; cyclical with crude/gas realizations.","Historically shares subsidy burden; regulated APM gas pricing.",3],
+    ["Power Grid Corp","POWERGRID","Energy & Power","₹291.9","17–20x","17.2%","Well above utility peer avg (~7%); stable transmission monopoly.","Periodic CERC tariff resets can compress regulated ROE.",1],
+    ["Reliance Industries","RELIANCE","Energy & Power","₹1,249.8","21.9x","8.8%","Below the 15% bar, but reflects heavy Jio/Retail/New-Energy capex reinvestment.","None known.",2],
+    ["Tata Power","TATAPOWER","Energy & Power","₹375.8","32–35x","11.3%","Sub-par ROE at a rich multiple.","High leverage — D/E ~1.6x, net debt ₹60,000cr+.",3],
+    ["Bajaj Auto","BAJAJ-AUTO","Autos & Auto Components","₹10,009","25.5x","28.7%","Debt-free 2W/3W leader, strong exports, best-in-class returns.","KTM AG (Austria affiliate) hit insolvency/restructuring in FY25.",2],
+    ["Bosch","BOSCHLTD","Autos & Auto Components","₹41,755","44.4x","~20% (rising)","Debt-free auto-electronics leader, improving ROE trend.","Rich valuation; legacy ICE/diesel business faces EV-transition risk.",2],
+    ["Eicher Motors","EICHERMOT","Autos & Auto Components","₹7,825","38.6x","24% / 30.5%","Royal Enfield dominates mid-size motorcycles, low debt.","Rising competition (Triumph, Bajaj-KTM, Harley/Hero).",2],
+    ["Hyundai Motor India","HYUNDAI","Autos & Auto Components","₹1,959","30.1x","36.8%","Almost debt-free, high ROE, healthy dividend payout.","Related-party royalty to Korean parent; stock −32% from post-IPO high.",2],
+    ["Mahindra & Mahindra","M&M","Autos & Auto Components","₹3,239","23.3x","20.3% / 15.1%","#1 in SUVs and tractors, diversified, strong profit growth.","None known.",2],
+    ["Maruti Suzuki India","MARUTI","Autos & Auto Components","₹10,900","27x","15.7%","#1 PV maker, debt-free, strong FCF, ROE compressed from historical highs.","Delayed EV entry, SUV share loss, entry-level demand slowdown.",3],
+    ["Samvardhana Motherson","MOTHERSON","Autos & Auto Components","₹145.6","37x","10–12%","Global auto-components roll-up via M&A, diversified base.","ROE structurally below 15% despite rich valuation after a 40% rally.",3],
+    ["TVS Motor Company","TVSMOTOR","Autos & Auto Components","₹3,876","53–58x","33.6% / 17.4%","Strong diversified 2W franchise, EV pioneer (iQube).","Among the priciest names in the sector; ROE partly leverage-driven.",2],
+    ["Tata Motors (TMCV, commercial)","TMCV","Autos & Auto Components","₹413","50x","n/a","Newly demerged (Nov 2025); track record too short for a reliable read.","Limited standalone history; 50x looks rich for a cyclical CV business.",3],
+    ["Tata Motors PV (TMPV, incl. JLR)","TMPV","Autos & Auto Components","₹327","n/a","n/a","Newly demerged; FY26 revenue −8.3% YoY, EBIT margin fell to ~1.1%.","JLR cyberattack (Sep 2025) plus tariffs/China luxury tax hit FY26 profits.",3],
+    ["Apollo Hospitals Enterprise","APOLLOHOSP","Healthcare & Pharma","₹8,806","68x","18%","India's #1 hospital chain; fast-growing Apollo 24/7 digital arm.","None known (beyond rich valuation).",2],
+    ["Cipla","CIPLA","Healthcare & Pharma","₹1,477","30x","18%","Diversified India + US generics + global respiratory leader, near debt-free.","USFDA warning letter, Indore SEZ plant (2023) — restricts new approvals from there.",1],
+    ["Divi's Laboratories","DIVISLAB","Healthcare & Pharma","₹7,285","76x","16.5% / 22%","Leading CRAMS/API specialty player, debt-free, high margins.","Customer concentration inherent to the CRAMS model.",2],
+    ["Dr. Reddy's Laboratories","DRREDDY","Healthcare & Pharma","₹1,183","30x","17.7%","Generics + APIs + biosimilars, heavy US exposure incl. gRevlimid.","gRevlimid volume/pricing step-down as competitive intensity rises.",1],
+    ["Max Healthcare Institute","MAXHEALTH","Healthcare & Pharma","₹1,107","72x","13.7%","Largest hospital chain by market cap, aggressive bed expansion.","None known.",3],
+    ["Sun Pharmaceutical Industries","SUNPHARMA","Healthcare & Pharma","₹1,984","39x","13–18% / 17%","Diversified specialty + generics, largest Indian pharma by market cap.","$11.75bn all-cash Organon deal, closing ~early 2027 — financing/leverage/integration risk.",3],
+    ["Torrent Pharmaceuticals","TORNTPHARM","Healthcare & Pharma","₹4,929","75–85x","27.3% / 15%","India branded-formulations leader + Curatio derma; low commodity exposure.","Leverage from Unichem/Curatio deals; past USFDA OAI status at Dahej plant.",2],
+    ["Zydus Lifesciences","ZYDUSLIFE","Healthcare & Pharma","₹1,159","20x","19.3%","Diversified US generics + India formulations + wellness + vaccines.","None known (past Moraiya import alert resolved).",1],
+    ["Britannia Industries","BRITANNIA","FMCG","₹5,362","51.2x","53.6%","Exceptional pricing power; P/E rich but in line with its own high-premium band.","Input cost inflation (cocoa, wheat, palm oil) pressuring margins.",2],
+    ["Godrej Consumer Products","GODREJCP","FMCG","₹1,058","59x","14–18%","Returns trending below own history; weak 5y sales growth (~6.6%).","Soft international business (Indonesia, Africa); declining ROE trend.",3],
+    ["Hindustan Unilever","HINDUNILVR","FMCG","₹2,145","33.5x","21.6%","Improving ROE >20%; P/E at 18% discount to peers, near 52-wk low.","Sluggish volume growth amid muted demand recovery.",1],
+    ["ITC","ITC","FMCG","₹287","17.1x","~35%","Very high ROE, near debt-free, ~5% dividend yield, cheap vs. own 10y median.","Regulatory/taxation risk on cigarette business (~40–50% of profit).",1],
+    ["Nestle India","NESTLEIND","FMCG","₹1,459","75–80x","~74%","Best-in-class ROE, asset-light model.","2024 added-sugar/baby-food scrutiny (FSSAI); P/E has roughly doubled since 2024.",2],
+    ["Tata Consumer Products","TATACONSUM","FMCG","₹1,091","70–80x","7–7.5% / 9%","Weak capital efficiency despite Q4FY26 profit +21.5% YoY.","Persistently low ROE/ROCE despite a premium valuation.",3],
+    ["United Spirits","UNITDSPR","FMCG","₹1,491","55x","22.1%","Decent ROE >20%, trades at ~12x book.","Weak 5y sales growth (8.9%); state-level alcohol excise/regulatory risk.",2],
+    ["Varun Beverages","VBL","FMCG","₹444","48.9x","15.2% / 19.4%","Exceptional growth (27% rev CAGR vs. 10% industry).","Africa expansion execution risk; weather-dependent volumes.",2],
+    ["Asian Paints","ASIANPAINT","Consumer Discretionary","₹2,463","62x","~20% (down from 30%+)","Decorative-paints leader, debt-free, still cash generative.","Intense new competition from Grasim's Birla Opus eroding share & margins.",2],
+    ["Avenue Supermarts (DMart)","DMART","Consumer Discretionary","₹4,124","90x","17.1% (declining)","SSSG improved to 10.8% in Q4FY26; low-debt, disciplined retailer.","Quick-commerce competitive intensity; negative FCF from store capex.",2],
+    ["Titan Company","TITAN","Consumer Discretionary","₹4,373","76.6x","37.1%","Dominant Tanishq jewelry franchise; excellent, consistent returns.","Gold-price volatility; rising regional jewelry competition.",2],
+    ["Trent","TRENT","Consumer Discretionary","₹3,341","104x","28.3% / 27.7%","Strong returns; aggressive Zudio/Westside rollout (1,286 stores).","Same-store-sales deceleration amid rapid expansion.",2],
+    ["Indian Hotels Co.","INDHOTEL","Consumer Discretionary","₹724","47x","16–17%","Record FY26 (rev +16%), asset-light hotel additions.","Rich valuation after a multi-year rally; travel-demand cyclicality.",2],
+    ["Eternal (Zomato)","ETERNAL","Consumer Discretionary","₹296","102.6x*","n/a","Food delivery +20% YoY, now profitable; Blinkit +86% YoY but still scaling.","Blinkit cash-burn history; unproven sustained profitability.",3],
+    ["DLF","DLF","Realty","₹651","37.6x","9.7%","Strongest balance sheet in a decade — net cash ₹14,155cr, zero gross debt.","New bookings flattish YoY; realty-sector cyclicality.",2],
+    ["Lodha Developers (Macrotech)","LODHA","Realty","₹1,144","27.7x","15.8%","Pre-sales/collections +46% YoY, PAT doubled, revenue +43%.","Realty leverage/cyclicality; MMR geographic concentration.",1],
+    ["Ambuja Cements","AMBUJACEM","Cement","₹426","19–22x","9–11%","Debt-free, ₹10,000cr+ cash; Adani-led cost turnaround; sector mid-cycle.","None known (Adani group scrutiny largely subsided).",1],
+    ["Grasim Industries","GRASIM","Cement","₹3,156","21x","~5% (holdco-distorted)","Holdco: ~57% UltraTech stake + chemicals/VSF + Birla Opus paints.","Birla Opus paints venture is cash-burning in its ramp-up phase.",2],
+    ["Shree Cement","SHREECEM","Cement","₹26,615","52–55x","~14%","Best-in-class cost leader, ROE near the 15% bar.","~70% premium to cement peer median P/E; sector mid-cycle.",2],
+    ["UltraTech Cement","ULTRACEMCO","Cement","₹11,390","45–46x","10–11%","Largest cement maker/consolidator, strong execution, modest ROE.","Valuation near the richest point in its own history.",2],
+    ["Hindalco Industries","HINDALCO","Metals & Mining","₹959","16–18x","10.3%","Diversified aluminium + copper; Novelis adds earnings stability; moderate D/E.","None known.",1],
+    ["Hindustan Zinc","HINDZINC","Metals & Mining","₹525","13–20x*","72% / 69%","World's largest integrated zinc-lead-silver producer, lowest-cost quartile.","Vedanta-group related-party dealings — historical governance scrutiny.",2],
+    ["JSW Steel","JSWSTEEL","Metals & Mining","₹1,297","28–43x*","8.8%","Returns well below the bar; expensive for weak trailing profitability.","High leverage — net debt ~₹94,800cr, ~3x EBITDA.",3],
+    ["Jindal Steel","JINDALSTEL","Metals & Mining","₹1,029","31x","9.8%","Below the bar but healthier debt (D/E ~0.38) than steel peers.","Valuation (~40% premium) has run ahead of trailing fundamentals.",2],
+    ["Tata Steel","TATASTEEL","Metals & Mining","₹211","24x","n/a","Net debt ~₹80,150cr, improving; European operations have weighed on returns.","Meaningful net debt, though the deleveraging trend is positive.",2],
+    ["Vedanta","VEDL","Metals & Mining","₹265","6–18x*","31% (3y avg)","Strong headline returns aided by firm metals prices; earnings volatile.","~99.99% of promoter shares reportedly pledged (Jul 2026, fresh $2.25bn facility) — active, not historical.",3],
+    ["ABB India","ABB","Capital Goods, Infra & Defence","₹7,506","53.5x","22.4% / 26.4%","Debt-free automation/electrification MNC leader.","Valuation near decade highs vs. its own long-term range.",2],
+    ["Bharat Electronics","BEL","Capital Goods, Infra & Defence","₹414","50x","25–28%","Dominant defence-electronics PSU; record order book ₹74,859cr (~5x TTM revenue).","Sharp re-rating; execution pace of the ~₹1 lakh cr pipeline is the watch item.",2],
+    ["CG Power and Industrial Solutions","CGPOWER","Capital Goods, Infra & Defence","₹867.7","109.2x","20.4%","Strong post-2020 turnaround under new promoter, consistent earnings growth.","Extreme valuation; legacy pre-2020 governance issue (resolved post ownership change).",2],
+    ["Cummins India","CUMMINSIND","Capital Goods, Infra & Defence","₹5,643.5","65.8x","27.9% / 35.0%","Engines/genset market leader; record FY26 revenue & PAT, data-centre tailwind.","Valuation well above its historical 25–35x band.",2],
+    ["Hindustan Aeronautics","HAL","Capital Goods, Infra & Defence","₹4,600.1","35x","26.0%","Near-monopoly in Indian military aircraft/helicopters; order book to FY33.","Tejas Mk1A delivery delays; a supplier-fraud issue.",2],
+    ["Mazagon Dock Shipbuilders","MAZDOCK","Capital Goods, Infra & Defence","₹2,322.1","35.9x","36%","Zero debt; best ROE of the three listed defence PSUs.","Order-book/revenue cover smaller than HAL/BEL.",2],
+    ["Siemens Ltd","SIEMENS","Capital Goods, Infra & Defence","₹3,496.5","45.3x","~20%*","Diversified industrial MNC; FY25 energy-business demerger simplifies the portfolio.","Demerger shortens clean comparable history.",2],
+    ["Siemens Energy India","ENRIN","Capital Goods, Infra & Defence","₹3,499.2","92.5x","25–29% / ~40%","Grid/power-transmission equipment business, strong headline returns.","Only ~16 months as a standalone listed entity (demerged Mar 2025).",3],
+    ["Larsen & Toubro","LT","Capital Goods, Infra & Defence","₹3,785.6","34.6x","15.5%","Largest diversified E&C conglomerate; record order book ₹5.79L cr, +22% YoY.","Working-capital intensity; some Middle East execution exposure.",1],
+    ["Pidilite Industries","PIDILITIND","Chemicals","₹1,470","62.1x","21–23%","Low debt, dominant Fevicol brand, consistent double-digit growth.","None known.",2],
+    ["Solar Industries India","SOLARINDS","Chemicals","₹18,201","97–100x","38% / 32%","Best-in-class returns; growing defence/explosives order book.","None known.",2],
+    ["Bharti Airtel","BHARTIARTL","Telecom","₹1,909","44.6x","23%","ARPU ₹257, +5% YoY on 5G upsell; leader in a rational 3-player market.","Elevated net debt from spectrum/capex; Africa forex exposure.",2],
+    ["Adani Enterprises","ADANIENT","Diversified / Ports","₹3,150","38x","14.2%","Group's capital-heavy incubator (new energy, airports, data centers), still ramping.","High leverage — D/E ~132%, weak interest coverage.",3],
+    ["Adani Ports and SEZ","ADANIPORTS","Diversified / Ports","₹1,819","31.7x","n/a (ROCE rising)","Cargo +13–15% YoY, ~27% of India port traffic, deleveraging balance sheet.","Adani group governance/related-party overhang.",1],
+    ["InterGlobe Aviation (IndiGo)","INDIGO","Aviation","₹5,024","n/a*","−14.4%","Load factor strong at 85.1%, but Q4 FY26 net loss ~₹2,537cr.","Fuel-cost volatility; rising competition (Air India, Akasa).",3]
+  ];
+
+  var KEYS = ["n","y","g","p","e","r","q","f","t"];
+  var rows = DATA.map(function(a){
+    var o = {}; KEYS.forEach(function(k,i){ o[k]=a[i]; });
+    o.pn = parseFloat((o.p+"").replace(/[₹,]/g,"")) || 0;
+    var eMatch = (o.e+"").match(/[\d.]+/);
+    o.en = eMatch ? parseFloat(eMatch[0]) : (o.e === "n/a*" || o.e === "n/a" ? -1 : 9999);
+    var rMatch = (o.r+"").match(/-?[\d.]+/);
+    o.rn = rMatch ? parseFloat(rMatch[0]) : -999;
+    return o;
+  });
+
+  var sectors = Array.from(new Set(rows.map(function(r){return r.g;}))).sort();
+  var sectorSel = document.getElementById("sector");
+  sectors.forEach(function(s){
+    var opt = document.createElement("option"); opt.value = s; opt.textContent = s;
+    sectorSel.appendChild(opt);
+  });
+
+  var state = { q:"", sector:"", tiers:{1:true,2:true,3:true}, sortKey:"t", sortDir:1, expanded:null };
+
+  function tierLabel(t){ return t===1 ? "Tier 1" : t===2 ? "Tier 2" : "Tier 3"; }
+  function tierClass(t){ return "t"+t; }
+
+  function render(){
+    var q = state.q.trim().toLowerCase();
+    var filtered = rows.filter(function(r){
+      if (!state.tiers[r.t]) return false;
+      if (state.sector && r.g !== state.sector) return false;
+      if (q && r.n.toLowerCase().indexOf(q)===-1 && r.y.toLowerCase().indexOf(q)===-1) return false;
+      return true;
+    });
+    filtered.sort(function(a,b){
+      var k = state.sortKey, va=a[k], vb=b[k];
+      if (typeof va === "string"){ va=va.toLowerCase(); vb=vb.toLowerCase(); }
+      if (va<vb) return -1*state.sortDir; if (va>vb) return 1*state.sortDir;
+      return a.n.localeCompare(b.n);
+    });
+
+    document.getElementById("count").textContent = "Showing " + filtered.length + " of 100";
+
+    var tbody = document.getElementById("tbody");
+    tbody.innerHTML = "";
+    filtered.forEach(function(r, idx){
+      var tr = document.createElement("tr");
+      tr.className = "row"; tr.tabIndex = 0; tr.setAttribute("role","button");
+      tr.setAttribute("aria-expanded", state.expanded === r.y ? "true" : "false");
+      tr.innerHTML =
+        '<td><span class="chev">▸</span><span class="co">'+esc(r.n)+'</span><br><span class="sym mono">'+esc(r.y)+'</span></td>'+
+        '<td><span class="sector-tag">'+esc(r.g)+'</span></td>'+
+        '<td class="num mono">'+esc(r.p)+'</td>'+
+        '<td class="num mono">'+esc(r.e)+'</td>'+
+        '<td class="num mono">'+esc(r.r)+'</td>'+
+        '<td><span class="badge '+tierClass(r.t)+'"><span class="dot"></span>'+tierLabel(r.t)+'</span></td>'+
+        '<td>'+esc(r.q)+'</td>';
+      tr.addEventListener("click", function(){ toggleExpand(r.y); });
+      tr.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggleExpand(r.y); } });
+      tbody.appendChild(tr);
+
+      if (state.expanded === r.y){
+        var dr = document.createElement("tr");
+        dr.className = "detail-row";
+        var flagClass = r.f === "None known." ? "flag-none" : "flag-yes";
+        dr.innerHTML = '<td colspan="7"><div class="detail-grid">'+
+          '<div><h4>Quality note</h4><p>'+esc(r.q)+'</p></div>'+
+          '<div><h4>Red flag</h4><p class="'+flagClass+'">'+esc(r.f)+'</p></div>'+
+          '</div></td>';
+        tbody.appendChild(dr);
+      }
+    });
+  }
+
+  function toggleExpand(sym){ state.expanded = state.expanded === sym ? null : sym; render(); }
+  function esc(s){ var d=document.createElement("div"); d.textContent=s==null?"":s; return d.innerHTML; }
+
+  document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value; render(); });
+  sectorSel.addEventListener("change", function(e){ state.sector = e.target.value; render(); });
+
+  [1,2,3].forEach(function(t){
+    document.getElementById("tile-"+t).addEventListener("click", function(){
+      state.tiers[t] = !state.tiers[t];
+      this.setAttribute("aria-pressed", state.tiers[t] ? "true":"false");
+      syncAllTile();
+      render();
+    });
+  });
+  document.getElementById("tile-all").addEventListener("click", function(){
+    var allOn = state.tiers[1] && state.tiers[2] && state.tiers[3];
+    state.tiers = {1:!allOn,2:!allOn,3:!allOn};
+    [1,2,3].forEach(function(t){ document.getElementById("tile-"+t).setAttribute("aria-pressed", state.tiers[t]?"true":"false"); });
+    this.setAttribute("aria-pressed", !allOn ? "true":"false");
+    render();
+  });
+  function syncAllTile(){
+    var allOn = state.tiers[1] && state.tiers[2] && state.tiers[3];
+    document.getElementById("tile-all").setAttribute("aria-pressed", allOn ? "true":"false");
+  }
+
+  document.querySelectorAll("thead th button[data-key]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-key");
+      if (state.sortKey === key){ state.sortDir *= -1; } else { state.sortKey = key; state.sortDir = 1; }
+      document.querySelectorAll("thead th button").forEach(function(b){
+        b.classList.remove("active"); b.querySelector(".arrow").textContent = "▾";
+      });
+      btn.classList.add("active");
+      btn.querySelector(".arrow").textContent = state.sortDir === 1 ? "▾" : "▴";
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
