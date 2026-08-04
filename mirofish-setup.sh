@@ -78,7 +78,9 @@ if [ -f .env ] && grep -q "^LLM_API_KEY=sk\|^LLM_API_KEY=[a-zA-Z0-9]" .env 2>/de
 else
   printf '\nPaste your LLM API key (OpenAI sk-... or Alibaba Bailian), then press Enter.\n'
   printf 'Leave blank to fill it in manually later: '
-  read -r LLM_KEY
+  # `|| true`: on EOF (piped stdin, Ctrl-D) read returns 1, which under
+  # `set -e` would abort the script silently right after the clone.
+  LLM_KEY=""; read -r LLM_KEY || true
 
   if [[ "$LLM_KEY" == sk-* ]]; then
     BASE_URL="https://api.openai.com/v1"; MODEL="gpt-4o"
@@ -93,7 +95,7 @@ else
   if [ -z "$ZEP_KEY" ]; then
     printf '\nPaste your Zep Cloud API key (get one at https://www.getzep.com), then press Enter.\n'
     printf 'Leave blank to fill it in manually later: '
-    read -r ZEP_KEY
+    read -r ZEP_KEY || true
     [ -n "$ZEP_KEY" ] || ZEP_KEY="PASTE_YOUR_ZEP_KEY_HERE"
   fi
 
@@ -131,17 +133,22 @@ UV_HTTP_TIMEOUT=180 bash -c 'cd backend && uv sync'
 # ---------- 6. verify ----------
 say "Verifying"
 cd backend
+# Load app/config.py directly rather than 'from app.config import Config':
+# the latter executes app/__init__.py, which imports flask + openai, so a
+# partially-failed backend install makes this step die with an unrelated
+# ModuleNotFoundError instead of reporting your config.
 uv run python -c "
-import sys; sys.path.insert(0, '.')
-from app.config import Config
+import importlib.util
+spec = importlib.util.spec_from_file_location('mirofish_config', 'app/config.py')
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+Config = m.Config
 errs = Config.validate()
 print('  config:', 'OK' if not errs else errs)
 print('  model :', Config.LLM_MODEL_NAME, '@', Config.LLM_BASE_URL)
 print('  rounds:', Config.OASIS_DEFAULT_MAX_ROUNDS)
-if 'PASTE_YOUR' in (Config.LLM_API_KEY or ''):
-    print('  NOTE  : LLM key is still a placeholder — edit .env before running.')
-if 'PASTE_YOUR' in (Config.ZEP_API_KEY or ''):
-    print('  NOTE  : Zep key is still a placeholder — edit .env before running.')
+for label, val in (('LLM', Config.LLM_API_KEY), ('Zep', Config.ZEP_API_KEY)):
+    if 'PASTE_YOUR' in (val or ''):
+        print('  NOTE  : %s key is still a placeholder — edit .env before running.' % label)
 "
 cd ..
 
